@@ -522,7 +522,7 @@
        2. CATÁLOGO OFICIAL TAPARIA® — 81 FOTOS REAIS DA SEÇÃO FEMININA
        ========================================================================= */
     const PRODUCTS = [
-      <!-- 1. BABY LOOK FEMININA (27 fotos reais nas 9 cores) -->
+      // 1. BABY LOOK FEMININA (27 fotos reais nas 9 cores)
       {
         id: 'fem-babylook-taparia',
         section: 'feminina',
@@ -762,6 +762,7 @@
       cart: [],
       cardState: {},
       cloudPhotoMap: {},
+      preloadedUrls: new Set(),
       supabaseClient: null,
       tabProductId: null,
       tabColorKey: 'branco',
@@ -769,6 +770,59 @@
       tabSize: 'M',
       tabZoomed: false
     };
+
+    /* =========================================================================
+       PRÉ-CARREGAMENTO INTELIGENTE DE TODAS AS CORES NO CACHE DO NAVEGADOR
+       ========================================================================= */
+    function preloadSingleImage(url) {
+      if (!url || state.preloadedUrls.has(url)) return Promise.resolve();
+      state.preloadedUrls.add(url);
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.referrerPolicy = 'no-referrer';
+        img.decoding = 'async';
+        img.onload = () => resolve();
+        img.onerror = () => resolve();
+        img.src = url;
+      });
+    }
+
+    async function preloadAllColorVariants() {
+      const frontUrls = [];
+      const secondaryUrls = [];
+
+      PRODUCTS.forEach((product) => {
+        ALL_COLORS.forEach((color) => {
+          const front = getImmediatePhotoSrc(product, 0, color.key);
+          const back = getImmediatePhotoSrc(product, 1, color.key);
+          const macro = getImmediatePhotoSrc(product, 2, color.key);
+          if (front) frontUrls.push(front);
+          if (back) secondaryUrls.push(back);
+          if (macro) secondaryUrls.push(macro);
+        });
+      });
+
+      // 1ª onda: baixa em paralelo todas as fotos de FRENTE das 9 cores (troca instantânea nos cards)
+      const batchSize = 6;
+      for (let i = 0; i < frontUrls.length; i += batchSize) {
+        await Promise.all(frontUrls.slice(i, i + batchSize).map(preloadSingleImage));
+      }
+
+      // 2ª onda: baixa em paralelo todas as fotos de COSTAS e MACRO em segundo plano
+      for (let i = 0; i < secondaryUrls.length; i += batchSize) {
+        await Promise.all(secondaryUrls.slice(i, i + batchSize).map(preloadSingleImage));
+      }
+    }
+
+    function preloadProductAllColors(productId) {
+      const product = PRODUCTS.find((item) => item.id === productId);
+      if (!product) return;
+      ALL_COLORS.forEach((color) => {
+        [0, 1, 2].forEach((viewIdx) => {
+          preloadSingleImage(getImmediatePhotoSrc(product, viewIdx, color.key));
+        });
+      });
+    }
 
     function detectFileSlot(fileName) {
       const upper = String(fileName || '')
@@ -843,6 +897,7 @@
           renderCatalog();
           if (state.tabProductId) renderProductTab();
           updateCartUI();
+          preloadAllColorVariants();
         }
       } catch (e) {
         // Falha silenciosa: mantém os links diretos do catálogo
@@ -1032,6 +1087,9 @@
       if (!p) return;
       const cs = getCardState(p);
       cs.colorKey = colorKey;
+      // Pré-carrega também costas e macro dessa cor enquanto mostra a frente
+      preloadSingleImage(getImmediatePhotoSrc(p, 1, colorKey));
+      preloadSingleImage(getImmediatePhotoSrc(p, 2, colorKey));
       renderCatalog();
     }
 
@@ -1056,6 +1114,8 @@
       state.tabViewIndex = typeof viewIndex === 'number' ? viewIndex : cs.viewIndex;
       state.tabSize = cs.size || 'M';
       state.tabZoomed = false;
+
+      preloadProductAllColors(product.id);
 
       document.getElementById('vitrine')?.classList.add('hidden');
       document.getElementById('product-detail-tab')?.classList.remove('hidden');
@@ -1195,32 +1255,32 @@
       const isFav = state.favorites.includes(product.id);
       favBtn.textContent = isFav ? '♥' : '♡';
       favBtn.className = isFav
-        ? 'px-4 py-3.5 rounded-full bg-terracotta border border-terracotta text-white text-lg flex items-center justify-center transition-colors'
-        : 'px-4 py-3.5 rounded-full border border-void/20 hover:border-terracotta text-void text-lg flex items-center justify-center transition-colors';
-
-      // Miniaturas dos 3 Ângulos Reais
-      document.getElementById('pt-thumbs').innerHTML = viewsList.map((v, idx) => {
-        const active = idx === requestedView;
-        const src = getImmediatePhotoSrc(product, idx, requestedColor);
-        return `
-          <button
-            onclick="selectTabAngle(${idx})"
-            class="group flex flex-col items-center rounded-xl overflow-hidden border-2 transition-all bg-[#EAE3D7] ${active ? 'border-terracotta shadow-md scale-[1.02]' : 'border-void/10 opacity-80 hover:opacity-100'}"
-          >
-            <div class="w-full aspect-[4/5] overflow-hidden">
-              <img src="${src}" alt="${v.label}" decoding="async" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
-            </div>
-            <span class="w-full py-1 text-center text-[10px] font-display font-bold uppercase tracking-wider ${active ? 'bg-terracotta text-white' : 'bg-white text-void'}">
-              ${v.label}
-            </span>
-          </button>
-        `;
-      }).join('');
-
-      // Foto Principal
+      // Foto Principal com transição suave sem piscar/sumir enquanto carrega
       const mainImg = document.getElementById('pt-main-photo');
-      mainImg.src = getImmediatePhotoSrc(product, requestedView, requestedColor);
+      const nextSrc = getImmediatePhotoSrc(product, requestedView, requestedColor);
       mainImg.alt = `${product.baseTitle} — ${sw.label} (${currentView.label})`;
+      if (mainImg.src !== nextSrc) {
+        if (state.preloadedUrls.has(nextSrc)) {
+          mainImg.style.opacity = '1';
+          mainImg.src = nextSrc;
+        } else {
+          mainImg.style.opacity = '0.72';
+          const loader = new Image();
+          loader.referrerPolicy = 'no-referrer';
+          loader.onload = () => {
+            state.preloadedUrls.add(nextSrc);
+            if (state.tabProductId === product.id && state.tabColorKey === requestedColor && state.tabViewIndex === requestedView) {
+              mainImg.src = nextSrc;
+              mainImg.style.opacity = '1';
+            }
+          };
+          loader.onerror = () => {
+            mainImg.src = nextSrc;
+            mainImg.style.opacity = '1';
+          };
+          loader.src = nextSrc;
+        }
+      }
     }
 
     /* =========================================================================
@@ -1393,6 +1453,7 @@
       renderBenefitsStrip();
       renderCatalog();
       updateCartUI();
+      preloadAllColorVariants();
       initSupabaseSilently();
     };
   </script>
