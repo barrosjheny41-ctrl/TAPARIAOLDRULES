@@ -1255,6 +1255,36 @@
       const isFav = state.favorites.includes(product.id);
       favBtn.textContent = isFav ? '♥' : '♡';
       favBtn.className = isFav
+        ? 'w-13 h-13 px-4 py-3.5 rounded-full bg-terracotta text-white text-lg flex items-center justify-center transition-colors shadow-md'
+        : 'w-13 h-13 px-4 py-3.5 rounded-full border border-void/20 hover:border-terracotta text-void text-lg flex items-center justify-center transition-colors';
+
+      // Miniaturas dos 3 Ângulos Reais (Frente, Costas e Macro Tecido)
+      const thumbsContainer = document.getElementById('pt-thumbs');
+      if (thumbsContainer) {
+        thumbsContainer.innerHTML = viewsList.map((v, idx) => {
+          const isCurrent = requestedView === idx;
+          const thumbSrc = getImmediatePhotoSrc(product, idx, requestedColor);
+          return `
+            <button
+              onclick="selectTabAngle(${idx})"
+              class="group relative rounded-xl overflow-hidden border-2 transition-all aspect-[4/5] bg-[#EAE3D7] ${isCurrent ? 'border-terracotta ring-2 ring-terracotta/30 shadow-md' : 'border-void/15 opacity-80 hover:opacity-100 hover:border-void/40'}"
+            >
+              <img
+                src="${thumbSrc}"
+                alt="${product.baseTitle} — ${sw.label} (${v.label})"
+                loading="eager"
+                decoding="sync"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover object-top"
+              />
+              <span class="absolute bottom-1.5 left-1.5 right-1.5 py-1 px-2 rounded-lg text-[10px] font-display font-bold uppercase tracking-wider text-center backdrop-blur-md ${isCurrent ? 'bg-terracotta text-white' : 'bg-void/80 text-cotton'}">
+                ${v.label}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
       // Foto Principal com transição suave sem piscar/sumir enquanto carrega
       const mainImg = document.getElementById('pt-main-photo');
       const nextSrc = getImmediatePhotoSrc(product, requestedView, requestedColor);
