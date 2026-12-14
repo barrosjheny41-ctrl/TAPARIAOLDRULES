@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>TAPARIA® — Jiu-Jitsu Brasileiro • Old School Old Rules</title>
+
+  <!-- Google Fonts: Inter, Space Grotesk & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS SDK v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#111C22',
+            'void-deep': '#0C151A',
+            indigojp: '#1F3A47',
+            'indigojp-light': '#2B5568',
+            terracotta: '#E25E2E',
+            'terracotta-bright': '#F27345',
+            cotton: '#F4EFE6',
+            'cotton-dark': '#E6DEC8'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            serifbrand: ['Cinzel', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --indigo-dark: #111C22;
+      --indigo-mid: #1F3A47;
+      --indigo-bright: #2B5568;
+      --terracotta: #E25E2E;
+      --cotton: #F4EFE6;
+    }
+
+    body {
+      background-color: var(--indigo-dark);
+      color: var(--cotton);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .canvas-indigo-bg {
+      background-color: #132129;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(43, 85, 104, 0.42) 0%, transparent 50%),
+        radial-gradient(circle at 82% 28%, rgba(226, 94, 46, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(31, 58, 71, 0.45) 0%, transparent 55%),
+        repeating-linear-gradient(0deg, rgba(244, 239, 230, 0.025) 0px, rgba(244, 239, 230, 0.025) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(244, 239, 230, 0.022) 0px, rgba(244, 239, 230, 0.022) 1px, transparent 1px, transparent 4px);
+    }
+
+    .cotton-surface {
+      background-color: #F4EFE6;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(17, 28, 34, 0.022) 0px, rgba(17, 28, 34, 0.022) 1px, transparent 1px, transparent 5px),
+        repeating-linear-gradient(90deg, rgba(17, 28, 34, 0.018) 0px, rgba(17, 28, 34, 0.018) 1px, transparent 1px, transparent 5px);
+      color: #111C22;
+    }
+
+    .glass-indigo {
+      background: rgba(17, 28, 34, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(244, 239, 230, 0.08);
+    }
+
+    @keyframes marqueeTop {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee-top {
+      display: flex;
+      width: max-content;
+      animation: marqueeTop 38s linear infinite;
+    }
+
+    @keyframes benefitsScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-benefits-slow {
+      display: flex;
+      width: max-content;
+      animation: benefitsScroll 60s linear infinite;
+    }
+    .animate-benefits-slow:hover {
+      animation-play-state: paused;
+    }
+
+    .mascot-sprite {
+      background-image: url('https://i.postimg.cc/ZRd7VJDT/Gemini-Generated-Image-1b0hkj1b0hkj1b0h.jpg');
+      background-repeat: no-repeat;
+      background-size: 204% 304%;
+      mix-blend-mode: multiply;
+      filter: grayscale(100%) contrast(1.25) brightness(1.04);
+      user-select: none;
+    }
+
+    .product-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      image-rendering: high-quality;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .product-photo {
+      transform: scale(1.03);
+    }
+
+    .stage-zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0C151A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2B5568;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E25E2E;
+    }
+  </style>
+</head>
+<body class="canvas-indigo-bg min-h-screen antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- 1. TOP BAR ANIMADA -->
+  <div class="bg-terracotta text-white text-[11px] font-display font-semibold tracking-[0.18em] uppercase py-2 overflow-hidden border-b border-black/15">
+    <div class="animate-marquee-top">
+      <div class="flex items-center gap-10 px-5 shrink-0">
+        <span>TAPARIA® // JIU-JITSU BRASILEIRO</span>
+        <span>•</span>
+        <span>SEÇÃO FEMININA &amp; SEÇÃO MASCULINA</span>
+        <span>•</span>
+        <span>CORES OFICIAIS DA MARCA</span>
+        <span>•</span>
+        <span>1ª TROCA EXPRESSA GRÁTIS</span>
+        <span>•</span>
+      </div>
+      <div class="flex items-center gap-10 px-5 shrink-0" aria-hidden="true">
+        <span>TAPARIA® // JIU-JITSU BRASILEIRO</span>
+        <span>•</span>
+        <span>SEÇÃO FEMININA &amp; SEÇÃO MASCULINA</span>
+        <span>•</span>
+        <span>CORES OFICIAIS DA MARCA</span>
+        <span>•</span>
+        <span>1ª TROCA EXPRESSA GRÁTIS</span>
+        <span>•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HEADER -->
+  <header class="sticky top-0 z-40 glass-indigo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-display font-medium tracking-[0.16em] uppercase text-cotton/85">
+        <a href="#secao-feminina" onclick="closeProductTab()" class="hover:text-terracotta transition-colors">Feminino</a>
+        <a href="#secao-masculina" onclick="closeProductTab()" class="hover:text-terracotta transition-colors">Masculino</a>
+        <a href="#dna" onclick="closeProductTab()" class="hover:text-terracotta transition-colors">DNA Taparia</a>
+      </nav>
+
+      <button onclick="toggleMobileMenu()" class="lg:hidden p-2 -ml-2 text-cotton hover:text-terracotta transition-colors" aria-label="Abrir menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h12" />
+        </svg>
+      </button>
+
+      <a href="#topo" onclick="closeProductTab()" class="flex items-center gap-2.5 group">
+        <svg class="w-6 h-6 text-terracotta transition-transform duration-300 group-hover:scale-110" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 5L7 50H37M44 50H57L32 5" stroke="currentColor" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+        <span class="font-display font-bold text-lg sm:text-xl tracking-[0.26em] text-cotton group-hover:text-terracotta transition-colors">TAPARIA</span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openFolderUploadModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigojp hover:bg-terracotta border border-cotton/20 text-cotton text-[11px] font-display font-semibold uppercase tracking-[0.12em] transition-all" title="Conectar Supabase e salvar pasta de fotos 4K na nuvem">
+          <svg class="w-4 h-4 text-terracotta-bright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+          </svg>
+          <span>Nuvem 4K</span>
+          <span id="hd-count-badge" class="hidden bg-terracotta text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+
+        <button onclick="toggleSearchBar()" class="p-2 text-cotton/85 hover:text-terracotta transition-colors" aria-label="Buscar peças">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+          </svg>
+        </button>
+
+        <button onclick="toggleFavoritesFilter()" class="relative p-2 text-cotton/85 hover:text-terracotta transition-colors" aria-label="Favoritos">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+          </svg>
+          <span id="fav-badge" class="hidden absolute -top-0.5 -right-0.5 bg-terracotta text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="openCartDrawer()" class="flex items-center gap-2 bg-terracotta hover:bg-terracotta-bright text-white px-3.5 sm:px-4 py-2 rounded-full text-xs font-display font-semibold tracking-[0.14em] uppercase transition-all shadow-lg shadow-terracotta/25">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13H7L6 7zm3 0V5a3 3 0 116 0v2" />
+          </svg>
+          <span class="hidden sm:inline">Sacola</span>
+          <span id="cart-badge" class="bg-void/30 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Busca -->
+    <div id="search-bar" class="hidden border-t border-cotton/10 bg-void-deep/95 px-4 sm:px-8 py-3.5">
+      <div class="max-w-3xl mx-auto flex items-center gap-3">
+        <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          oninput="handleSearch(this.value)"
+          placeholder="Buscar por modelo ou cor (ex: Baby Look, Rashguard, Moletom, Branco, Preto, Azul Royal, Terracota)..."
+          class="w-full bg-transparent text-sm text-cotton placeholder-cotton/45 focus:outline-none"
+        />
+        <button onclick="clearSearch()" class="text-xs font-display uppercase tracking-widest text-cotton/60 hover:text-terracotta">Limpar</button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-cotton/10 bg-void-deep/95 px-6 py-5 space-y-3 text-xs font-display uppercase tracking-[0.18em]">
+      <a href="#secao-feminina" onclick="closeProductTab(); toggleMobileMenu()" class="block py-1.5 text-cotton hover:text-terracotta">Seção Feminina</a>
+      <a href="#secao-masculina" onclick="closeProductTab(); toggleMobileMenu()" class="block py-1.5 text-cotton hover:text-terracotta">Seção Masculina</a>
+      <a href="#dna" onclick="closeProductTab(); toggleMobileMenu()" class="block py-1.5 text-cotton hover:text-terracotta">DNA Taparia</a>
+    </div>
+  </header>
+
+  <!-- 3. HERO OFICIAL -->
+  <section id="topo" class="relative overflow-hidden border-b border-cotton/10">
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-void/80 via-indigojp/40 to-void"></div>
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pt-10 pb-10 sm:pt-14 sm:pb-14 text-center flex flex-col items-center">
+      <div class="w-full max-w-[460px] mx-auto">
+        <svg viewBox="0 0 640 375" class="w-full h-auto drop-shadow-[0_14px_34px_rgba(0,0,0,0.48)]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TAPARIA — Jiu-Jitsu Brasileiro Old School Old Rules">
+          <g fill="#E25E2E" stroke="#E25E2E">
+            <path d="M320 22 L205 186 L312 186" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="miter" fill="none" />
+            <path d="M320 22 L435 186 L364 186" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="miter" fill="none" />
+            <path d="M326 186 L347 186" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round" fill="none" />
+            <g stroke="none">
+              <path d="M46 218 H118 L112 232 H89 V298 L75 282 V232 H52 Z" />
+              <path d="M168 218 L211 298 H193 L168 250 L153 278 H172 L165 292 H127 Z" />
+              <path d="M236 218 H286 C303 218 313 228 313 243 C313 258 303 268 286 268 H254 V298 L240 282 V232 H236 Z M254 232 V254 H284 C292 254 297 250 297 243 C297 236 292 232 284 232 Z" />
+              <path d="M360 218 L403 298 H385 L360 250 L345 278 H364 L357 292 H319 Z" />
+              <path d="M427 218 H477 C494 218 504 228 504 242 C504 254 497 263 485 266 L505 298 H487 L469 268 H445 V298 L431 282 V232 H427 Z M445 232 V254 H475 C483 254 488 250 488 243 C488 236 483 232 475 232 Z" />
+              <rect x="526" y="218" width="14" height="14" />
+              <path d="M526 242 H540 V298 L526 282 Z" />
+              <path d="M582 218 L625 298 H607 L582 250 L567 278 H586 L579 292 H541 Z" />
+            </g>
+            <rect x="46" y="314" width="579" height="7" stroke="none" />
+          </g>
+          <text x="335" y="350" text-anchor="middle" fill="#E25E2E" font-family="Cinzel, Georgia, serif" font-size="19.5" font-weight="700" letter-spacing="5.8">JIUJITSU BRASILEIRO OLD SCHOOL OLD RULES</text>
+        </svg>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a href="#secao-feminina" onclick="closeProductTab()" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracotta-bright text-white font-display font-semibold text-xs uppercase tracking-[0.18em] transition-all shadow-lg shadow-terracotta/25">
+          Seção Feminina
+        </a>
+        <a href="#secao-masculina" onclick="closeProductTab()" class="px-6 py-3 rounded-full bg-cotton/10 hover:bg-cotton/20 border border-cotton/20 text-cotton font-display font-semibold text-xs uppercase tracking-[0.18em] transition-all">
+          Seção Masculina
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FAIXA DE BENEFÍCIOS -->
+  <section class="cotton-surface border-b border-void/10 py-4 overflow-hidden">
+    <div id="benefits-grid" class="animate-benefits-slow items-center"></div>
+  </section>
+
+  <!-- 5. VITRINE PRINCIPAL (SEÇÃO FEMININA + SEÇÃO MASCULINA) -->
+  <main id="vitrine" class="cotton-surface py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <!-- Barra de Status das Fotos Originais 4K (aparece ao carregar arquivos) -->
+      <div id="hd-status-banner" class="hidden mb-6 flex flex-wrap items-center justify-between gap-3 bg-indigojp text-cotton px-4 py-3 rounded-xl text-xs shadow-md">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="hd-status-text" class="font-medium"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="hd-folder-input" class="cursor-pointer px-3 py-1.5 rounded-full bg-cotton/15 hover:bg-cotton/25 text-[10px] font-display font-bold uppercase tracking-wider transition-colors">
+            + Adicionar Mais Fotos
+          </label>
+          <button onclick="clearLocalHdCache()" class="px-3 py-1.5 rounded-full bg-void/40 hover:bg-terracotta text-[10px] font-display font-bold uppercase tracking-wider transition-colors">
+            Restaurar Links
+          </button>
+        </div>
+      </div>
+
+      <!-- Banner de Filtro Ativo -->
+      <div id="active-filter-banner" class="hidden mb-8 flex items-center justify-between bg-void/5 px-4 py-3 rounded-xl text-xs text-void/85">
+        <span id="active-filter-text" class="font-medium"></span>
+        <button onclick="resetAllFilters()" class="font-display font-bold uppercase tracking-wider text-terracotta hover:underline">Limpar filtro</button>
+      </div>
+
+      <!-- SEÇÃO FEMININA -->
+      <section id="secao-feminina" class="scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-void/15">
+          <div>
+            <span class="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-terracotta">TAPARIA® • Linha Oficial</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-void mt-0.5">Seção Feminina</h2>
+          </div>
+          <p class="text-xs text-void/65">Selecione a cor oficial no card ou clique na peça para ver Frente, Costas, Macro e Tamanhos</p>
+        </div>
+
+        <div id="grid-feminina" class="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- SEÇÃO MASCULINA -->
+      <section id="secao-masculina" class="mt-16 pt-12 border-t border-void/15 scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 border-b border-void/15">
+          <div>
+            <span class="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-terracotta">TAPARIA® • Linha Oficial</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-void mt-0.5">Seção Masculina</h2>
+          </div>
+          <p class="text-xs text-void/65">Em atualização — envie as fotos e especificações da linha masculina para adicionar aqui</p>
+        </div>
+
+        <div id="grid-masculina" class="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 6. ABA DEDICADA DE VISUALIZAÇÃO AMPLA DA PEÇA -->
+  <section id="product-detail-tab" class="hidden cotton-surface min-h-[82vh] py-8 sm:py-12 border-b border-void/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <!-- Barra Superior de Navegação -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-void/15">
+        <button
+          onclick="closeProductTab()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-void text-cotton hover:bg-terracotta text-xs font-display font-semibold uppercase tracking-[0.14em] transition-colors"
+        >
+          ← Voltar para a Vitrine
+        </button>
+
+        <div class="flex items-center gap-2 text-xs font-display uppercase tracking-widest text-void/65">
+          <span id="pt-breadcrumb-section"></span>
+          <span>/</span>
+          <span id="pt-breadcrumb-name" class="text-void font-bold"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="navigateProductTab(-1)" class="px-3.5 py-2 rounded-full border border-void/20 hover:border-terracotta text-void text-xs font-display font-semibold uppercase tracking-wider transition-colors">
+            ← Anterior
+          </button>
+          <button onclick="navigateProductTab(1)" class="px-3.5 py-2 rounded-full border border-void/20 hover:border-terracotta text-void text-xs font-display font-semibold uppercase tracking-wider transition-colors">
+            Próxima →
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade Principal da Aba -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Coluna Fotográfica Ampla em Tela Cheia no Campo -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="relative bg-[#EAE3D7] rounded-2xl border border-void/10 overflow-hidden shadow-lg aspect-[4/5] w-full">
+            <span id="pt-color-pill" class="absolute top-4 left-4 z-20 px-3.5 py-1.5 rounded-full bg-void/85 text-cotton text-[11px] font-display font-bold uppercase tracking-[0.16em]"></span>
+
+            <div class="absolute top-4 right-4 z-20 flex items-center gap-2">
+              <button
+                id="pt-zoom-btn"
+                onclick="toggleStageZoom()"
+                class="px-3.5 py-1.5 rounded-full bg-void/85 hover:bg-terracotta text-cotton text-[11px] font-display font-semibold uppercase tracking-wider transition-colors"
+              >
+                Zoom +
+              </button>
+            </div>
+
+            <div id="pt-stage" onclick="toggleStageZoom()" class="w-full h-full transition-transform duration-300 cursor-zoom-in">
+              <img id="pt-main-photo" src="" alt="" loading="eager" decoding="sync" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top" style="image-rendering: high-quality;" />
+            </div>
+          </div>
+
+          <!-- Miniaturas dos 3 Ângulos (Frente, Costas, Macro) -->
+          <div id="pt-thumbs" class="grid grid-cols-3 gap-3 max-w-md mx-auto"></div>
+        </div>
+
+        <!-- Coluna de Especificações, Cardápio de Cores e Tamanhos -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-void/10 p-6 sm:p-8 shadow-sm space-y-6">
+          <div>
+            <div class="flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-[0.2em] text-terracotta">
+              <span id="pt-section-tag"></span>
+              <span>•</span>
+              <span id="pt-cut-tag"></span>
+            </div>
+            <h1 id="pt-title" class="font-display font-bold text-2xl sm:text-3xl text-void mt-1.5 leading-tight"></h1>
+            <p id="pt-desc" class="text-sm text-void/75 mt-3 leading-relaxed"></p>
+          </div>
+
+          <!-- Cardápio Completo de Cores -->
+          <div class="pt-5 border-t border-void/10 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display font-bold uppercase tracking-[0.16em] text-void">Cores Oficiais</span>
+              <span id="pt-selected-color-label" class="text-xs font-display font-bold text-terracotta uppercase tracking-wider"></span>
+            </div>
+
+            <div id="pt-all-colors" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- Seletor de Tamanho -->
+          <div class="pt-5 border-t border-void/10">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-display font-bold uppercase tracking-[0.16em] text-void">Selecione o Tamanho</span>
+              <button onclick="toggleTabSizeGuide()" class="text-xs font-semibold text-terracotta hover:underline">Tabela de medidas</button>
+            </div>
+            <div id="pt-sizes" class="grid grid-cols-5 gap-2"></div>
+
+            <div id="pt-size-guide" class="hidden mt-3 p-3.5 rounded-xl bg-[#F4EFE6] border border-void/10 text-xs text-void/85">
+              <div id="pt-size-guide-content"></div>
+            </div>
+          </div>
+
+          <!-- Botões de Ação -->
+          <div class="pt-4 flex items-center gap-3">
+            <button onclick="addFromProductTab()" class="flex-1 bg-terracotta hover:bg-terracotta-bright text-white py-4 rounded-full font-display font-bold text-xs uppercase tracking-[0.18em] transition-all shadow-lg shadow-terracotta/25">
+              Adicionar à Sacola
+            </button>
+            <button id="pt-fav-btn" onclick="toggleFavoriteFromTab()" class="w-13 h-13 px-4 py-3.5 rounded-full border border-void/20 hover:border-terracotta text-void text-lg flex items-center justify-center transition-colors" aria-label="Favoritar">
+              ♡
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MANIFESTO DNA TAPARIA -->
+  <section id="dna" class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigojp via-[#1B3340] to-void-deep border border-terracotta/35 p-8 sm:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-display font-semibold uppercase tracking-[0.24em] text-terracotta">DNA • Old School Old Rules</span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-cotton mt-2 leading-tight">
+              Construído com a disciplina do tatame e o corte do streetwear contemporâneo.
+            </h2>
+            <p class="text-sm text-cotton/75 mt-4 leading-relaxed">
+  <!-- MODAL SUBIR PASTA / FOTOS ORIGINAIS 4K + SUPABASE -->
+  <div id="folder-upload-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target === this) closeFolderUploadModal()">
+    <div class="w-full max-w-xl bg-void border border-cotton/15 rounded-2xl p-6 sm:p-7 shadow-2xl text-cotton space-y-4 my-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-terracotta">Supabase Storage • Nuvem Permanente</span>
+          <h3 class="font-display font-bold text-xl text-cotton mt-0.5">Salvar Fotos 4K no Supabase</h3>
+        </div>
+        <button onclick="closeFolderUploadModal()" class="w-8 h-8 rounded-full border border-cotton/15 text-cotton/75 hover:text-terracotta flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Credenciais Supabase -->
+      <div class="bg-void-deep/90 border border-cotton/10 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-display font-bold uppercase tracking-wider text-terracotta-bright">1. Conexão com seu Projeto Supabase</span>
+          <span id="sb-conn-status" class="text-[10px] font-display uppercase tracking-wider text-cotton/60">Não conectado</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-cotton/65 mb-1">Project URL</label>
+            <input id="sb-url-input" type="url" placeholder="https://seuprojeto.supabase.co" class="w-full bg-void border border-cotton/15 rounded-lg px-3 py-2 text-xs text-cotton placeholder-cotton/35 focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-cotton/65 mb-1">Anon Public Key</label>
+            <input id="sb-key-input" type="password" placeholder="eyJhbGciOiJIUzI1NiIs..." class="w-full bg-void border border-cotton/15 rounded-lg px-3 py-2 text-xs text-cotton placeholder-cotton/35 focus:outline-none focus:border-terracotta" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] text-cotton/60">Bucket público:</span>
+            <input id="sb-bucket-input" type="text" value="taparia-4k" class="w-28 bg-void border border-cotton/15 rounded-md px-2 py-1 text-[11px] text-cotton font-mono focus:outline-none focus:border-terracotta" />
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleSqlGuide()" class="px-3 py-1.5 rounded-lg border border-cotton/15 hover:border-terracotta text-[10px] font-display font-bold uppercase tracking-wider text-cotton/80">
+              Ver SQL do Bucket
+            </button>
+            <button onclick="saveAndConnectSupabase()" class="px-4 py-1.5 rounded-lg bg-terracotta hover:bg-terracotta-bright text-white text-[10px] font-display font-bold uppercase tracking-wider transition-colors">
+              Conectar &amp; Sincronizar
+            </button>
+          </div>
+        </div>
+
+        <!-- SQL Rápido para criar Bucket Público e Políticas no Supabase -->
+        <div id="sb-sql-guide" class="hidden pt-2 border-t border-cotton/10 space-y-2">
+          <div class="flex items-center justify-between text-[10px] text-cotton/75">
+            <span>Cole no <strong>SQL Editor</strong> do seu Supabase e clique em <strong>Run</strong> (apenas 1 vez):</span>
+            <button onclick="copySupabaseSql()" class="text-terracotta-bright font-bold hover:underline">Copiar SQL</button>
+          </div>
+          <pre id="sb-sql-code" class="bg-black/60 border border-cotton/10 rounded-lg p-2.5 text-[10px] font-mono text-emerald-300 overflow-x-auto select-all leading-relaxed">insert into storage.buckets (id, name, public)
+values ('taparia-4k', 'taparia-4k', true)
+on conflict (id) do update set public = true;
+
+create policy "Taparia Public Read" on storage.objects
+for select using (bucket_id = 'taparia-4k');
+
+create policy "Taparia Public Upload" on storage.objects
+for insert with check (bucket_id = 'taparia-4k');
+
+create policy "Taparia Public Update" on storage.objects
+for update using (bucket_id = 'taparia-4k');</pre>
+        </div>
+      </div>
+
+      <!-- Passo 2: Enviar Pasta / Arquivos para o Supabase Storage -->
+      <div class="space-y-2">
+        <span class="block text-[11px] font-display font-bold uppercase tracking-wider text-terracotta-bright">2. Enviar Pasta de Fotos Originais (Salva na Nuvem)</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="cursor-pointer flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl bg-terracotta hover:bg-terracotta-bright text-white text-center transition-all shadow-lg shadow-terracotta/25">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+            </svg>
+            <span class="font-display font-bold text-xs uppercase tracking-wider">Enviar Pasta Inteira</span>
+            <span class="text-[10px] text-white/85">Sobe direto para o Supabase</span>
+            <input type="file" webkitdirectory directory multiple accept="image/*" onchange="handleLocalFolderFiles(this.files)" class="hidden" />
+          </label>
+
+          <label class="cursor-pointer flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl bg-indigojp hover:bg-indigojp-light border border-cotton/20 text-cotton text-center transition-all">
+            <svg class="w-6 h-6 text-terracotta-bright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span class="font-display font-bold text-xs uppercase tracking-wider">Enviar Várias Fotos</span>
+            <span class="text-[10px] text-cotton/70">Ctrl+A na pasta / galeria</span>
+            <input type="file" multiple accept="image/*" onchange="handleLocalFolderFiles(this.files)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Barra de Progresso do Upload na Nuvem -->
+      <div id="sb-progress-wrap" class="hidden space-y-1.5">
+        <div class="flex justify-between text-[11px] font-display">
+          <span id="sb-progress-label" class="text-terracotta-bright font-bold">Enviando para o Supabase...</span>
+          <span id="sb-progress-pct" class="text-cotton">0%</span>
+        </div>
+        <div class="w-full h-2 bg-void-deep rounded-full overflow-hidden border border-cotton/10">
+          <div id="sb-progress-bar" class="h-full bg-terracotta transition-all duration-200" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="folder-upload-status" class="text-xs text-cotton/75 bg-void-deep/90 border border-cotton/10 rounded-xl p-3.5">
+        Conecte seu Supabase acima para salvar as fotos permanentemente na nuvem.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. PALETA OFICIAL DA LOJA (9 CORES) & CONSTANTES
+       ========================================================================= */
+    const ALL_COLORS = [
+      { key: 'branco',        label: 'Branco',        hex: '#F5F4F0' },
+      { key: 'azul-royal',    label: 'Azul Royal',    hex: '#204FA1' },
+      { key: 'roxo',          label: 'Roxo',          hex: '#522B72' },
+      { key: 'marrom',        label: 'Marrom',        hex: '#5B3E2B' },
+      { key: 'preto',         label: 'Preto',         hex: '#1C1D20' },
+      { key: 'bege',          label: 'Bege',          hex: '#E5DBC8' },
+      { key: 'indigo',        label: 'Índigo',        hex: '#25445E' },
+      { key: 'terracota',     label: 'Terracota',     hex: '#A95239' },
+      { key: 'verde-militar', label: 'Verde Militar', hex: '#565E43' }
+    ];
+
+    const SIZES = ['PP', 'P', 'M', 'G', 'GG'];
+
+    function getColorByKey(key) {
+      return ALL_COLORS.find((c) => c.key === key) || ALL_COLORS[0];
+    }
+
+    /* =========================================================================
+       2. CATÁLOGO OFICIAL TAPARIA® — 81 FOTOS REAIS DA SEÇÃO FEMININA
+       ========================================================================= */
+    const PRODUCTS = [
+      // 1. BABY LOOK FEMININA (27 fotos reais nas 9 cores)
+      {
+        id: 'fem-babylook-taparia',
+        section: 'feminina',
+        cutLabel: 'Baby Look • Algodão Penteado',
+        baseTitle: 'Camiseta Baby Look Taparia',
+        baseColorKey: 'branco',
+        description: 'Camiseta Baby Look feminina em algodão penteado macio com modelagem acinturada, triângulo minimalista no peito esquerdo e assinatura completa TAPARIA® nas costas.',
+        views: [
+          { label: 'Frente', url: 'https://i.postimg.cc/TKppxCVN/BABY-LOOK-BRANCA-FRENTE.jpg' },
+          { label: 'Costas', url: 'https://i.postimg.cc/Mnvvwd7F/BABY-LOOK-BRANCA-COSTAS.jpg' },
+          { label: 'Macro',  url: 'https://i.postimg.cc/mPtt48Ym/BABY-LOOK-BRANCA-MACRO-TECIDO.jpg' }
+        ],
+        colorViews: {
+          'branco': [
+            { label: 'Frente', url: 'https://i.postimg.cc/TKppxCVN/BABY-LOOK-BRANCA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/Mnvvwd7F/BABY-LOOK-BRANCA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/mPtt48Ym/BABY-LOOK-BRANCA-MACRO-TECIDO.jpg' }
+          ],
+          'azul-royal': [
+            { label: 'Frente', url: 'https://i.postimg.cc/TKppxCV0/BABY-LOOK-AZUL-ROYAL-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/Mnvvwd7t/BABY-LOOK-AZUL-ROYAL-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/bZssP3xT/BABY-LOOK-AZUL-ROYAL-MACRO-TECIDO.jpg' }
+          ],
+          'roxo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/BjXX3MTC/BABY-LOOK-FRENTE-ROXA.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/BjXX3MTB/BABY-LOOK-ROXA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/CRzz0mGH/BABY-LOOK-ROXA-MACRO-TECIDO.jpg' }
+          ],
+          'marrom': [
+            { label: 'Frente', url: 'https://i.postimg.cc/G4HHRqFY/BABY-LOOK-MARROM-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/DS88hBrG/BABY-LOOK-MARROM-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/Vd7d23CR/BABY-LOOK-MARROM-MACRO-TECIDO.jpg' }
+          ],
+          'preto': [
+            { label: 'Frente', url: 'https://i.postimg.cc/XrppWQfw/BABY-LOOK-PRETA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/sMvvzwYY/BABY-LOOK-PRETA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/87jjGtRL/BABY-LOOK-PRETA-MACRO-TECIDO.jpg' }
+          ],
+          'bege': [
+            { label: 'Frente', url: 'https://i.postimg.cc/Wh9hxQkG/BABY-LOOK-BEGE-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/6yHyFDvZ/BABY-LOOK-BEGE-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/gnMn1fZZ/BABY-LOOK-BEGE-MACRO-TECIDO.jpg' }
+          ],
+          'indigo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/56P6DZCQ/BABY-LOOK-INDIGO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/QH6HvRTW/BABY-LOOK-INDIGO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/ZCfCX1dB/BABY-LOOK-INDIGO-MACRO-PROCESSO.jpg' }
+          ],
+          'terracota': [
+            { label: 'Frente', url: 'https://i.postimg.cc/crDrPVnK/BABY-LOOK-TERRACOTA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/RNPN2jH0/BABY-LOOK-TERRACOTA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/KR9RCdMz/BABY-LOOK-TERRACOTA-MACRO-TECIDO.jpg' }
+          ],
+          'verde-militar': [
+            { label: 'Frente', url: 'https://i.postimg.cc/tYrY8LxR/BABY-LOOK-VERDE-MILITAR-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/bs6s4Ktw/BABY-LOOK-VERDE-MILITAR-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/F7P7w2L9/BABY-LOOK-VERDE-MILITAR-MACRO-TECIDO.jpg' }
+          ]
+        }
+      },
+
+      // 2. RASHGUARD PERFORMANCE FEMININA (27 fotos reais nas 9 cores)
+      {
+        id: 'fem-rashguard-taparia',
+        section: 'feminina',
+        cutLabel: 'Rashguard • Compressão No-Gi',
+        baseTitle: 'Rashguard Performance Feminina Taparia',
+        baseColorKey: 'roxo',
+        description: 'Rashguard feminina manga longa de alta compressão com costuras anatômicas anti-atrito, elasticidade em 4 direções, triângulo no peito e estampa completa TAPARIA® nas costas.',
+        views: [
+          { label: 'Frente', url: 'https://i.postimg.cc/7fzWRycV/RASGUARD-ROXO-FRENTE.jpg' },
+          { label: 'Costas', url: 'https://i.postimg.cc/WhZHyPK7/RASGUARD-ROXO-COSTAS.jpg' },
+          { label: 'Macro',  url: 'https://i.postimg.cc/ppj6St7Y/RASGUARD-ROXO-MACRO-TECIDO.jpg' }
+        ],
+        colorViews: {
+          'branco': [
+            { label: 'Frente', url: 'https://i.postimg.cc/VdtVhcTp/RASGUARD-BRANCA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/BXFVzGyz/RASGUARD-BRANCA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/qzK5FdYD/RASGUARD-BRANCA-MACRO-TECIDO.jpg' }
+          ],
+          'azul-royal': [
+            { label: 'Frente', url: 'https://i.postimg.cc/QH7yzrP4/RASGUARD-AZUL-ROYAL-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/Xp5zP0hs/RASGUARD-AZUL-ROYAL-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/fJdrPhFC/RASGUARD-AZUL-ROYAL-MACRO-TECIDO.jpg' }
+          ],
+          'roxo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/7fzWRycV/RASGUARD-ROXO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/WhZHyPK7/RASGUARD-ROXO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/ppj6St7Y/RASGUARD-ROXO-MACRO-TECIDO.jpg' }
+          ],
+          'marrom': [
+            { label: 'Frente', url: 'https://i.postimg.cc/Xp5zP0hf/RASGUARD-MARROM-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/vcnNKdj5/RASGUARD-MARROM-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/vcnNKdjW/RASGUARD-MARROM-MACRO-TECIDO.jpg' }
+          ],
+          'preto': [
+            { label: 'Frente', url: 'https://i.postimg.cc/fJdrPhFm/RASGUARD-PRETA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/7fzWRycT/RASGUARD-PRETA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/zVhcQ1MH/RASGUARD-PRETA-MACRO-TECIDO.jpg' }
+          ],
+          'bege': [
+            { label: 'Frente', url: 'https://i.postimg.cc/Z02QjqfN/RASGUARD-BEGE-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/YjZP8SX0/RASGUARD-BEGE-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/w3ZrFBW3/RASGUARD-BEGE-MACRO-TECIDO.jpg' }
+          ],
+          'indigo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/kDzHw5j4/RASGUARD-JAPONES-INDIGO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/bdW5Lv6s/RASGUARD-JAPONES-INDIGO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/hh6YMGCc/RASGUARD-JAPONES-INDIGO-MACRO-TECIDO.jpg' }
+          ],
+          'terracota': [
+            { label: 'Frente', url: 'https://i.postimg.cc/cr3bzNjg/RASHGUARD-TERRACOTA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/56zRrMGH/RASGUARD-TERRACOTA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/NLSnb0N7/RASGUARD-TERRACOTA-MACRO-TECIDO.jpg' }
+          ],
+          'verde-militar': [
+            { label: 'Frente', url: 'https://i.postimg.cc/LhwWvsyj/RASGUARD-VERDE-MILITAR-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/vDkKXmPf/RASGUARD-VERDE-MILITAR-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/CdX2JKvj/RASGUARD-VER-MILITAR-MACRO-TECIDO.jpg' }
+          ]
+        }
+      },
+
+      // 3. MOLETOM CANGURU FEMININO (27 fotos reais nas 9 cores)
+      {
+        id: 'fem-moletom-taparia',
+        section: 'feminina',
+        cutLabel: 'Moletom Canguru • Pós-Treino',
+        baseTitle: 'Moletom Canguru Feminino Taparia',
+        baseColorKey: 'indigo',
+        description: 'Moletom canguru feminino estruturado com capuz duplo, interior flanelado macio, bolso frontal, triângulo minimalista no peito esquerdo e assinatura completa TAPARIA® nas costas.',
+        views: [
+          { label: 'Frente', url: 'https://i.postimg.cc/7GbBnv0T/MOLETOM-INDIGO-JAPONES-FRENTE.jpg' },
+          { label: 'Costas', url: 'https://i.postimg.cc/2b3H7phb/MOLETOM-INDIGO-JAPONES-COSTAS.jpg' },
+          { label: 'Macro',  url: 'https://i.postimg.cc/Fd1PVt3Y/MOLETOM-INDIGO-JAPONES-MACRO-TECIDO.jpg' }
+        ],
+        colorViews: {
+          'branco': [
+            { label: 'Frente', url: 'https://i.postimg.cc/ZBgwffxM/MOLETOM-BRANCO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/CBtcvvs2/MOLETOM-BRANCO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/G8NXMMxS/MOLETOM-BRANCO-MACRO-TECIDO.jpg' }
+          ],
+          'azul-royal': [
+            { label: 'Frente', url: 'https://i.postimg.cc/0M3Vtt0W/MOLETOM-AZUL-ROYAL-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/jw9M884M/MOLETON-AZUL-ROYAL-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/KkV099D9/MOLETON-AZUL-ROYAL-MACRO-TECIDO.jpg' }
+          ],
+          'roxo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/YGVdXXzb/MOLETOM-ROXO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/cg6DBqwk/MOLETOM-ROXO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/CBdvsykv/MOLETOM-ROXO-MACRO-TECIDO.jpg' }
+          ],
+          'marrom': [
+            { label: 'Frente', url: 'https://i.postimg.cc/DJmCPVLc/MOLETOM-MARROM-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/BLthBWHT/MOLETOM-MARROM-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/mzhdyxCQ/MOLETOM-MARROM-MACRO-TECIDO.jpg' }
+          ],
+          'preto': [
+            { label: 'Frente', url: 'https://i.postimg.cc/phy0JNzs/MOLETOM-PRETO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/tZ7rN0W2/MOLETOM-PRETO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/vgDPtRfh/MOLETOM-PRETO-MACRO-TECIDO.jpg' }
+          ],
+          'bege': [
+            { label: 'Frente', url: 'https://i.postimg.cc/TLhkJ8gg/MOLETOM-BEGE-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/r0zhN6xW/MOLETOM-BEGE-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/sQ1n4F7W/MOLETOM-BEGE-MACRO-TECIDO.jpg' }
+          ],
+          'indigo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/7GbBnv0T/MOLETOM-INDIGO-JAPONES-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/2b3H7phb/MOLETOM-INDIGO-JAPONES-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/Fd1PVt3Y/MOLETOM-INDIGO-JAPONES-MACRO-TECIDO.jpg' }
+          ],
+          'terracota': [
+            { label: 'Frente', url: 'https://i.postimg.cc/47n8QCVK/MOLETOM-TERRACOTA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/PpN6QGYq/MOLETOM-TERRACOTA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/qhgmxfyv/MOLETOM-TERRACOTA-MACRO-TECIDO.jpg' }
+          ],
+          'verde-militar': [
+            { label: 'Frente', url: 'https://i.postimg.cc/zLxthDbW/MOLETOM-VERDE-MILITAR-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/kVT1SM6S/MOLETOM-VERDE-MILITAR-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/bGmCnYDS/MOLETOM-VERDE-MILITAR-MACRO-TECIDO.jpg' }
+          ]
+        }
+      }
+    ];
+
+    /* =========================================================================
+       3. BENEFÍCIOS & RESOLUÇÃO DE FOTOS
+       ========================================================================= */
+    const BENEFITS_SLIDES = [
+      { title: 'ENTREGAMOS NO BRASIL INTEIRO', subtitle: 'Envio rápido e seguro para todo o país', spritePos: '2% 50%' },
+      { title: 'CORES OFICIAIS TAPARIA®', subtitle: 'Paleta completa em todas as modelagens', spritePos: '2% 2%' },
+      { title: 'PRIMEIRA TROCA GRÁTIS', subtitle: 'Troca digital expressa sem burocracia', spritePos: '98% 50%' },
+      { title: 'ACABAMENTO PREMIUM', subtitle: 'Costura reforçada & corte estruturado', spritePos: '98% 2%' }
+    ];
+
+    function renderBenefitsStrip() {
+      const container = document.getElementById('benefits-grid');
+      if (!container) return;
+      const buildTrack = (ariaHidden = false) => `
+        <div class="flex items-center gap-12 sm:gap-20 px-6 sm:px-10 shrink-0" ${ariaHidden ? 'aria-hidden="true"' : ''}>
+          ${BENEFITS_SLIDES.map((s) => `
+            <div class="flex items-center gap-3.5 shrink-0">
+              <div class="w-8 h-8 sm:w-9 sm:h-9 mascot-sprite shrink-0" style="background-position: ${s.spritePos};" role="img" aria-label="Mascote TAPARIA"></div>
+              <div class="text-left">
+                <div class="font-display font-bold text-xs sm:text-sm tracking-[0.12em] uppercase text-void leading-tight">${s.title}</div>
+                <div class="text-[11px] sm:text-xs text-void/70 mt-0.5">${s.subtitle}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      container.innerHTML = buildTrack(false) + buildTrack(true);
+    }
+
+    function getProductViewsForColor(product, colorKey) {
+      const key = colorKey || product.baseColorKey;
+      if (product.colorViews && product.colorViews[key]) {
+        return product.colorViews[key];
+      }
+      return product.views;
+    }
+
+    // Mapa em memória de fotos originais 4K carregadas pelo usuário (Jeito 2)
+    const LOCAL_HD_OVERRIDES = {};
+
+    function normalizeFileKey(rawName) {
+      return String(rawName || '')
+        .toUpperCase()
+        .replace(/^.*[\\/]/, '')
+        .replace(/\.[A-Z0-9]+$/, '')
+        .replace(/RASHGUARD/g, 'RASGUARD')
+        .replace(/MOLETON/g, 'MOLETOM')
+        .replace(/JAPONES-/g, '')
+        .replace(/-JAPONES/g, '')
+        .replace(/VER-MILITAR/g, 'VERDE-MILITAR')
+        .replace(/MACRO-PROCESSO/g, 'MACRO-TECIDO')
+        .replace(/FRENTE-ROXA/g, 'ROXA-FRENTE')
+        .replace(/[^A-Z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function handleLocalHdBatch(fileList) {
+      if (!fileList || fileList.length === 0) return;
+
+      // Indexa todos os slots de URLs existentes no catálogo pelo nome normalizado
+      const catalogIndex = {};
+      PRODUCTS.forEach((prod) => {
+        if (prod.colorViews) {
+          Object.values(prod.colorViews).forEach((viewsArr) => {
+            viewsArr.forEach((v) => {
+              const norm = normalizeFileKey(v.url);
+              if (!catalogIndex[norm]) catalogIndex[norm] = [];
+              catalogIndex[norm].push(v.url);
+            });
+          });
+        }
+      });
+
+      let matchedSlots = 0;
+      let matchedFiles = 0;
+
+      Array.from(fileList).forEach((file) => {
+        if (!file.type.startsWith('image/')) return;
+        const normFile = normalizeFileKey(file.name);
+        const targetUrls = catalogIndex[normFile];
+        if (targetUrls && targetUrls.length > 0) {
+          const blobUrl = URL.createObjectURL(file);
+          targetUrls.forEach((origUrl) => {
+            LOCAL_HD_OVERRIDES[origUrl] = blobUrl;
+            matchedSlots++;
+          });
+          matchedFiles++;
+        }
+      });
+
+      const totalMatched = Object.keys(LOCAL_HD_OVERRIDES).length;
+      const badge = document.getElementById('hd-counter-badge');
+      const statusBanner = document.getElementById('hd-status-banner');
+      const statusText = document.getElementById('hd-status-text');
+
+      if (badge) {
+        badge.textContent = totalMatched;
+        badge.classList.toggle('hidden', totalMatched === 0);
+      }
+
+      if (statusBanner && statusText && totalMatched > 0) {
+        statusBanner.classList.remove('hidden');
+        statusText.textContent = `${totalMatched} de 81 fotos da vitrine atualizadas para resolução 4K original sem compressão!`;
+      }
+
+      renderCatalog();
+      if (state.tabProductId) renderProductTab();
+      updateCartUI();
+
+      if (matchedFiles > 0) {
+        showToast(`${matchedFiles} foto(s) original(is) em 4K vinculada(s) automaticamente!`);
+      } else {
+        showToast('Nenhum arquivo correspondeu aos nomes (ex: BABY-LOOK-BRANCA-FRENTE.jpg).');
+      }
+    }
+
+    function clearLocalHdCache() {
+      Object.values(LOCAL_HD_OVERRIDES).forEach((u) => {
+        try { URL.revokeObjectURL(u); } catch (e) {}
+      });
+      Object.keys(LOCAL_HD_OVERRIDES).forEach((k) => delete LOCAL_HD_OVERRIDES[k]);
+      document.getElementById('hd-counter-badge')?.classList.add('hidden');
+      document.getElementById('hd-status-banner')?.classList.add('hidden');
+      const input = document.getElementById('hd-folder-input');
+      if (input) input.value = '';
+      renderCatalog();
+      if (state.tabProductId) renderProductTab();
+      showToast('Links originais restaurados.');
+    }
+
+    function getImmediatePhotoSrc(product, viewIndex, colorKey) {
+      const effectiveColor = colorKey || product.baseColorKey;
+      const viewsList = getProductViewsForColor(product, effectiveColor);
+      const view = viewsList[viewIndex] || viewsList[0];
+      return LOCAL_HD_OVERRIDES[view.url] || view.url;
+    }
+
+    /* =========================================================================
+       4. ESTADO DA LOJA E RENDERIZAÇÃO DA VITRINE
+       ========================================================================= */
+    const state = {
+      search: '',
+      onlyFavorites: false,
+      favorites: [],
+      cart: [],
+      cardState: {},
+      localPhotoMap: {},
+      cloudPhotoMap: {},
+      supabaseClient: null,
+      supabaseConfig: {
+        url: localStorage.getItem('taparia_sb_url') || '',
+        key: localStorage.getItem('taparia_sb_key') || '',
+        bucket: localStorage.getItem('taparia_sb_bucket') || 'taparia-4k'
+      },
+      tabProductId: null,
+      tabColorKey: 'branco',
+      tabViewIndex: 0,
+      tabSize: 'M',
+      tabZoomed: false
+    };
+
+    function openFolderUploadModal() {
+      const urlInput = document.getElementById('sb-url-input');
+      const keyInput = document.getElementById('sb-key-input');
+      const bucketInput = document.getElementById('sb-bucket-input');
+      if (urlInput) urlInput.value = state.supabaseConfig.url;
+      if (keyInput) keyInput.value = state.supabaseConfig.key;
+      if (bucketInput) bucketInput.value = state.supabaseConfig.bucket;
+      document.getElementById('folder-upload-modal')?.classList.remove('hidden');
+    }
+
+    function closeFolderUploadModal() {
+      document.getElementById('folder-upload-modal')?.classList.add('hidden');
+    }
+
+    function toggleSqlGuide() {
+      document.getElementById('sb-sql-guide')?.classList.toggle('hidden');
+    }
+
+    function copySupabaseSql() {
+      const sqlEl = document.getElementById('sb-sql-code');
+      if (!sqlEl) return;
+      const ta = document.createElement('textarea');
+      ta.value = sqlEl.textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('SQL copiado! Cole no SQL Editor do Supabase e clique em Run.');
+    }
+
+    function updateHdCounterBadge() {
+      const merged = { ...state.cloudPhotoMap, ...state.localPhotoMap };
+      const totalLoaded = Object.keys(merged).length;
+      const badge = document.getElementById('hd-count-badge');
+      if (badge) {
+        badge.textContent = totalLoaded;
+        badge.classList.toggle('hidden', totalLoaded === 0);
+      }
+    }
+
+    async function initSupabaseFromSavedConfig(silent = false) {
+      const { url, key, bucket } = state.supabaseConfig;
+      const connStatus = document.getElementById('sb-conn-status');
+      if (!url || !key || !window.supabase) {
+        if (connStatus) connStatus.textContent = 'Não conectado';
+        return false;
+      }
+
+      try {
+        state.supabaseClient = window.supabase.createClient(url.trim(), key.trim());
+        if (connStatus) {
+          connStatus.textContent = 'Conectado • Sincronizado';
+          connStatus.className = 'text-[10px] font-display font-bold uppercase tracking-wider text-emerald-400';
+        }
+        await syncPhotosFromSupabase(silent);
+        return true;
+      } catch (err) {
+        if (connStatus) {
+          connStatus.textContent = 'Erro na conexão';
+          connStatus.className = 'text-[10px] font-display font-bold uppercase tracking-wider text-terracotta-bright';
+        }
+        if (!silent) showToast('Não foi possível conectar ao Supabase. Verifique URL e Anon Key.');
+        return false;
+      }
+    }
+
+    async function saveAndConnectSupabase() {
+      const url = (document.getElementById('sb-url-input')?.value || '').trim();
+      const key = (document.getElementById('sb-key-input')?.value || '').trim();
+      const bucket = (document.getElementById('sb-bucket-input')?.value || 'taparia-4k').trim() || 'taparia-4k';
+
+      if (!url || !key) {
+        showToast('Preencha a Project URL e a Anon Public Key do Supabase.');
+        return;
+      }
+
+      state.supabaseConfig = { url, key, bucket };
+      localStorage.setItem('taparia_sb_url', url);
+      localStorage.setItem('taparia_sb_key', key);
+      localStorage.setItem('taparia_sb_bucket', bucket);
+
+      await initSupabaseFromSavedConfig(false);
+    }
+
+    async function syncPhotosFromSupabase(silent = true) {
+      if (!state.supabaseClient) return;
+      const bucket = state.supabaseConfig.bucket;
+      const statusEl = document.getElementById('folder-upload-status');
+
+      try {
+        const { data: files, error } = await state.supabaseClient.storage.from(bucket).list('', {
+          limit: 500,
+          sortBy: { column: 'name', order: 'asc' }
+        });
+
+        if (error) {
+          if (!silent && statusEl) {
+            statusEl.innerHTML = `<span class="text-terracotta-bright font-bold">Bucket "${bucket}" não encontrado ou sem permissão.</span> Clique em <strong>Ver SQL do Bucket</strong> acima e execute no SQL Editor do Supabase.`;
+          }
+          return;
+        }
+
+        const nextCloudMap = {};
+        (files || []).forEach((f) => {
+          if (!f.name || f.name.startsWith('.')) return;
+          // Suporta tanto chave direta (fem-babylook-taparia__branco__0.jpg) quanto nome original (BABY-LOOK-BRANCA-FRENTE.jpg)
+          const directMatch = f.name.match(/^(fem-[a-z-]+)__([a-z-]+)__([012])\./i);
+          let slotKey = null;
+          if (directMatch) {
+            slotKey = `${directMatch[1]}::${directMatch[2]}::${directMatch[3]}`;
+          } else {
+            const slot = detectFileSlot(f.name);
+            if (slot) slotKey = `${slot.productId}::${slot.colorKey}::${slot.viewIndex}`;
+          }
+
+          if (slotKey) {
+            const { data: pub } = state.supabaseClient.storage.from(bucket).getPublicUrl(f.name);
+            if (pub && pub.publicUrl) {
+              nextCloudMap[slotKey] = `${pub.publicUrl}?v=${encodeURIComponent(f.updated_at || '1')}`;
+            }
+          }
+        });
+
+        state.cloudPhotoMap = nextCloudMap;
+        const count = Object.keys(nextCloudMap).length;
+        updateHdCounterBadge();
+        renderCatalog();
+        if (state.tabProductId) renderProductTab();
+
+        if (statusEl) {
+          statusEl.innerHTML = count > 0
+            ? `<strong class="text-emerald-400">${count} fotos 4K carregadas direto do Supabase!</strong> Suas imagens já ficam salvas permanentemente na nuvem.`
+            : `Conectado ao bucket <strong class="text-cotton">${bucket}</strong>. Agora clique em <strong>Enviar Pasta Inteira</strong> abaixo para salvar suas fotos 4K na nuvem.`;
+        }
+        if (!silent && count > 0) {
+          showToast(`${count} fotos 4K sincronizadas do Supabase!`);
+        }
+      } catch (err) {
+        if (!silent) showToast('Erro ao listar arquivos do Supabase.');
+      }
+    }
+    async function handleLocalFolderFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+
+      const validItems = [];
+      Array.from(fileList).forEach((file) => {
+        if (!file.type.startsWith('image/')) return;
+        const slot = detectFileSlot(file.name);
+        if (!slot) return;
+        validItems.push({ file, slot });
+      });
+
+      const statusEl = document.getElementById('folder-upload-status');
+      if (validItems.length === 0) {
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="text-terracotta-bright">Nenhuma imagem correspondeu aos nomes esperados.</span> Verifique se os arquivos contêm BABY-LOOK, RASGUARD ou MOLETOM + a cor no nome.`;
+        }
+        return;
+      }
+
+      // Exibe imediatamente na tela via memória local enquanto envia ao Supabase
+      validItems.forEach(({ file, slot }) => {
+        const key = `${slot.productId}::${slot.colorKey}::${slot.viewIndex}`;
+        if (state.localPhotoMap[key]) URL.revokeObjectURL(state.localPhotoMap[key]);
+        state.localPhotoMap[key] = URL.createObjectURL(file);
+      });
+
+      updateHdCounterBadge();
+      renderCatalog();
+      if (state.tabProductId) renderProductTab();
+
+      // Se o Supabase estiver conectado, faz o upload permanente para o Storage
+      if (state.supabaseClient) {
+        const bucket = state.supabaseConfig.bucket;
+        const progWrap = document.getElementById('sb-progress-wrap');
+        const progBar = document.getElementById('sb-progress-bar');
+        const progLabel = document.getElementById('sb-progress-label');
+        const progPct = document.getElementById('sb-progress-pct');
+
+        progWrap?.classList.remove('hidden');
+        let uploaded = 0;
+        let failed = 0;
+
+        for (let i = 0; i < validItems.length; i++) {
+          const { file, slot } = validItems[i];
+          const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+          const storagePath = `${slot.productId}__${slot.colorKey}__${slot.viewIndex}.${ext}`;
+
+          if (progLabel) progLabel.textContent = `Salvando no Supabase (${i + 1}/${validItems.length}): ${file.name}`;
+          const pct = Math.round(((i + 1) / validItems.length) * 100);
+          if (progBar) progBar.style.width = `${pct}%`;
+          if (progPct) progPct.textContent = `${pct}%`;
+
+          const { error } = await state.supabaseClient.storage
+            .from(bucket)
+            .upload(storagePath, file, { upsert: true, contentType: file.type });
+
+          if (error) {
+            failed += 1;
+          } else {
+            uploaded += 1;
+            const { data: pub } = state.supabaseClient.storage.from(bucket).getPublicUrl(storagePath);
+            if (pub && pub.publicUrl) {
+              const slotKey = `${slot.productId}::${slot.colorKey}::${slot.viewIndex}`;
+              state.cloudPhotoMap[slotKey] = `${pub.publicUrl}?t=${Date.now()}`;
+            }
+          }
+        }
+
+        progWrap?.classList.add('hidden');
+        updateHdCounterBadge();
+        renderCatalog();
+        if (state.tabProductId) renderProductTab();
+
+        if (failed > 0 && uploaded === 0) {
+          if (statusEl) {
+            statusEl.innerHTML = `<span class="text-terracotta-bright font-bold">Falha ao gravar no bucket "${bucket}".</span> Abra <strong>Ver SQL do Bucket</strong> e execute o comando no SQL Editor do Supabase.`;
+          }
+          showToast('Verifique as permissões do bucket no Supabase.');
+        } else {
+          if (statusEl) {
+            statusEl.innerHTML = `<strong class="text-emerald-400">${uploaded} fotos 4K salvas permanentemente no Supabase!</strong> Mesmo fechando o navegador, elas carregarão sozinhas.`;
+          }
+          closeFolderUploadModal();
+          showToast(`${uploaded} fotos 4K salvas na nuvem do Supabase!`);
+        }
+      } else {
+        if (statusEl) {
+          statusEl.innerHTML = `<strong class="text-terracotta-bright">${validItems.length} fotos carregadas nesta sessão.</strong> Conecte seu Supabase acima para salvá-las permanentemente na nuvem.`;
+        }
+        showToast(`${validItems.length} fotos carregadas! Conecte o Supabase para salvar na nuvem.`);
+      }
+    }
+
+    function getImmediatePhotoSrc(product, viewIndex, colorKey) {
+      const effectiveColor = colorKey || product.baseColorKey;
+      const slotKey = `${product.id}::${effectiveColor}::${viewIndex}`;
+      if (state.localPhotoMap[slotKey]) {
+        return state.localPhotoMap[slotKey];
+      }
+      if (state.cloudPhotoMap[slotKey]) {
+        return state.cloudPhotoMap[slotKey];
+      }
+      const viewsList = getProductViewsForColor(product, effectiveColor);
+      const view = viewsList[viewIndex] || viewsList[0];
+      return view.url;
+    }
+
+    function getCardState(product) {
+      if (!state.cardState[product.id]) {
+        state.cardState[product.id] = {
+          colorKey: product.baseColorKey,
+          viewIndex: 0,
+          size: 'M'
+        };
+      }
+      return state.cardState[product.id];
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    function renderProductCard(p) {
+      const cs = getCardState(p);
+      const sw = getColorByKey(cs.colorKey);
+      const viewsList = getProductViewsForColor(p, cs.colorKey);
+      const view = viewsList[cs.viewIndex] || viewsList[0];
+      const immediateSrc = getImmediatePhotoSrc(p, cs.viewIndex, cs.colorKey);
+      const isFav = state.favorites.includes(p.id);
+
+      return `
+        <article
+          onclick="openProductTab('${p.id}', '${cs.colorKey}', ${cs.viewIndex})"
+          class="product-card group cursor-pointer flex flex-col bg-white rounded-2xl border border-void/10 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+        >
+          <div class="relative overflow-hidden aspect-[4/5] w-full bg-[#EAE3D7]">
+            <img
+              id="card-img-${p.id}"
+              src="${immediateSrc}"
+              alt="${p.baseTitle} — ${sw.label}"
+              loading="eager"
+              decoding="sync"
+              referrerpolicy="no-referrer"
+              class="w-full h-full object-cover object-top product-photo"
+            />
+
+            <!-- Badge da Cor Oficial -->
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-void/80 text-cotton text-[10px] font-display font-bold uppercase tracking-[0.14em] backdrop-blur-md">
+              ${sw.label}
+            </span>
+
+            <!-- Favoritar -->
+            <button
+              onclick="event.stopPropagation(); toggleFavorite('${p.id}')"
+              class="absolute top-3 right-3 w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all ${isFav ? 'bg-terracotta text-white' : 'bg-void/60 text-cotton hover:bg-terracotta'}"
+              aria-label="Favoritar ${p.baseTitle}"
+            >
+              ${isFav ? '♥' : '♡'}
+            </button>
+
+            <!-- Troca Rápida de Ângulo (Frente / Costas / Macro) -->
+            <div onclick="event.stopPropagation()" class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1 bg-void/85 backdrop-blur-md p-1 rounded-full">
+                ${viewsList.map((v, idx) => `
+                  <button
+                    onclick="setCardAngle('${p.id}', ${idx})"
+                    class="px-2.5 py-1 rounded-full text-[10px] font-display font-semibold uppercase tracking-wider transition-colors ${cs.viewIndex === idx ? 'bg-terracotta text-white' : 'text-cotton/80 hover:text-white'}"
+                  >${v.label}</button>
+                `).join('')}
+              </div>
+
+              <span class="px-3 py-1.5 rounded-full bg-void/85 group-hover:bg-terracotta text-white text-[10px] font-display font-semibold uppercase tracking-wider transition-colors">
+                Abrir Peça →
+              </span>
+            </div>
+          </div>
+
+          <!-- Corpo do Card -->
+          <div class="p-4 flex flex-col flex-1 justify-between">
+            <div>
+              <p class="text-[10px] font-display font-semibold uppercase tracking-[0.16em] text-terracotta">${p.cutLabel}</p>
+              <h3 class="font-display font-bold text-base text-void group-hover:text-terracotta transition-colors mt-0.5 leading-snug">
+                ${p.baseTitle} — ${sw.label}
+              </h3>
+
+              <!-- Paleta das 9 Cores Oficiais -->
+              <div onclick="event.stopPropagation()" class="mt-3 pt-3 border-t border-void/10">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] font-display font-bold uppercase tracking-wider text-void/60">Cores Oficiais</span>
+                  <span class="text-[10px] font-display font-bold text-void">${sw.label}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${ALL_COLORS.map((c) => {
+                    const active = cs.colorKey === c.key;
+                    return `
+                      <button
+                        onclick="setCardColor('${p.id}', '${c.key}')"
+                        title="${c.label}"
+                        class="w-5 h-5 rounded-full border transition-transform ${active ? 'ring-2 ring-offset-1 ring-terracotta border-void scale-110' : 'border-void/30 hover:scale-110'}"
+                        style="background-color: ${c.hex};"
+                        aria-label="Cor ${c.label}"
+                      ></button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Botão Abrir Visualização -->
+            <div class="mt-4 pt-3 border-t border-void/10 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-void/65 font-medium">${view.label} • 9 cores disponíveis</span>
+              <button
+                onclick="event.stopPropagation(); openProductTab('${p.id}', '${cs.colorKey}', ${cs.viewIndex})"
+                class="px-3.5 py-2 rounded-full bg-void hover:bg-terracotta text-cotton text-[10px] font-display font-semibold uppercase tracking-[0.14em] transition-colors"
+              >
+                Ver Detalhes
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCatalog() {
+      const gridFem = document.getElementById('grid-feminina');
+      const gridMasc = document.getElementById('grid-masculina');
+      const banner = document.getElementById('active-filter-banner');
+      const bannerText = document.getElementById('active-filter-text');
+      if (!gridFem || !gridMasc) return;
+
+      const filtered = PRODUCTS.filter((p) => {
+        if (state.onlyFavorites && !state.favorites.includes(p.id)) return false;
+        if (state.search.trim()) {
+          const q = state.search.toLowerCase();
+          const cs = getCardState(p);
+          const sw = getColorByKey(cs.colorKey);
+          const hay = `${p.baseTitle} ${p.cutLabel} ${sw.label} ${p.section} ${ALL_COLORS.map((c) => c.label).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.onlyFavorites || state.search.trim()) {
+        banner.classList.remove('hidden');
+        bannerText.textContent = state.onlyFavorites
+          ? `Exibindo seus favoritos (${filtered.length})`
+          : `Resultados para "${state.search}" (${filtered.length})`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const femItems = filtered.filter((p) => p.section === 'feminina');
+      const mascItems = filtered.filter((p) => p.section === 'masculina');
+
+      gridFem.innerHTML = femItems.length
+        ? femItems.map(renderProductCard).join('')
+        : `<div class="col-span-full py-10 text-center bg-white/70 rounded-2xl border border-void/10 text-sm text-void/70">Nenhuma peça feminina encontrada para este filtro.</div>`;
+
+      gridMasc.innerHTML = mascItems.length
+        ? mascItems.map(renderProductCard).join('')
+        : `<div class="col-span-full py-12 text-center bg-white/70 rounded-2xl border border-dashed border-void/20 px-6">
+            <p class="font-display font-bold text-base text-void">Seção Masculina pronta para cadastro</p>
+            <p class="text-xs text-void/65 mt-1">Assim que você enviar as fotos e especificações das peças masculinas, elas aparecerão organizadas aqui.</p>
+          </div>`;
+    }
+
+    function setCardColor(productId, colorKey) {
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+      const cs = getCardState(p);
+      cs.colorKey = colorKey;
+      renderCatalog();
+    }
+
+    function setCardAngle(productId, viewIndex) {
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+      const cs = getCardState(p);
+      cs.viewIndex = viewIndex;
+      renderCatalog();
+    }
+
+    /* =========================================================================
+       5. ABA DEDICADA DE VISUALIZAÇÃO AMPLA DA PEÇA
+       ========================================================================= */
+    function openProductTab(productId, colorKey, viewIndex = 0) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const cs = getCardState(product);
+      state.tabProductId = product.id;
+      state.tabColorKey = colorKey || cs.colorKey || product.baseColorKey;
+      state.tabViewIndex = typeof viewIndex === 'number' ? viewIndex : cs.viewIndex;
+      state.tabSize = cs.size || 'M';
+      state.tabZoomed = false;
+
+      document.getElementById('vitrine')?.classList.add('hidden');
+      document.getElementById('product-detail-tab')?.classList.remove('hidden');
+      document.getElementById('pt-size-guide')?.classList.add('hidden');
+
+      renderProductTab();
+      document.getElementById('product-detail-tab')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeProductTab() {
+      state.tabProductId = null;
+      state.tabZoomed = false;
+      document.getElementById('product-detail-tab')?.classList.add('hidden');
+      document.getElementById('vitrine')?.classList.remove('hidden');
+      renderCatalog();
+    }
+
+    function navigateProductTab(delta) {
+      const idx = PRODUCTS.findIndex((p) => p.id === state.tabProductId);
+      if (idx === -1) return;
+      const nextIdx = (idx + delta + PRODUCTS.length) % PRODUCTS.length;
+      const next = PRODUCTS[nextIdx];
+      const cs = getCardState(next);
+      openProductTab(next.id, cs.colorKey, 0);
+    }
+
+    function selectTabColor(colorKey) {
+      state.tabColorKey = colorKey;
+      if (state.tabProductId) {
+        const p = PRODUCTS.find((item) => item.id === state.tabProductId);
+        if (p) getCardState(p).colorKey = colorKey;
+      }
+      renderProductTab();
+    }
+
+    function selectTabAngle(viewIndex) {
+      state.tabViewIndex = viewIndex;
+      if (state.tabProductId) {
+        const p = PRODUCTS.find((item) => item.id === state.tabProductId);
+        if (p) getCardState(p).viewIndex = viewIndex;
+      }
+      renderProductTab();
+    }
+
+    function selectTabSize(sz) {
+      state.tabSize = sz;
+      if (state.tabProductId) {
+        const p = PRODUCTS.find((item) => item.id === state.tabProductId);
+        if (p) getCardState(p).size = sz;
+      }
+      renderProductTab();
+    }
+
+    function toggleStageZoom() {
+      state.tabZoomed = !state.tabZoomed;
+      const stage = document.getElementById('pt-stage');
+      const btn = document.getElementById('pt-zoom-btn');
+      if (!stage || !btn) return;
+      if (state.tabZoomed) {
+        stage.classList.add('stage-zoomed');
+        btn.textContent = 'Zoom −';
+      } else {
+        stage.classList.remove('stage-zoomed');
+        btn.textContent = 'Zoom +';
+      }
+    }
+
+    function toggleTabSizeGuide() {
+      const box = document.getElementById('pt-size-guide');
+      const content = document.getElementById('pt-size-guide-content');
+      const product = PRODUCTS.find((p) => p.id === state.tabProductId);
+      if (!box || !content || !product) return;
+
+      box.classList.toggle('hidden');
+      content.innerHTML = product.section === 'feminina'
+        ? `
+          <div class="grid grid-cols-3 font-display font-bold text-terracotta pb-1.5 border-b border-void/10"><span>Tamanho</span><span>Busto</span><span>Comprimento</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>PP</span><span>42 cm</span><span>58 cm</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>P</span><span>45 cm</span><span>60 cm</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>M</span><span>48 cm</span><span>62 cm</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>G</span><span>51 cm</span><span>64 cm</span></div>
+          <div class="grid grid-cols-3 pt-1"><span>GG</span><span>54 cm</span><span>66 cm</span></div>
+        `
+        : `
+          <div class="grid grid-cols-3 font-display font-bold text-terracotta pb-1.5 border-b border-void/10"><span>Tamanho</span><span>Largura</span><span>Comprimento</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>PP</span><span>53 cm</span><span>71 cm</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>P</span><span>56 cm</span><span>73 cm</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>M</span><span>59 cm</span><span>75 cm</span></div>
+          <div class="grid grid-cols-3 py-1 border-b border-void/5"><span>G</span><span>62 cm</span><span>78 cm</span></div>
+          <div class="grid grid-cols-3 pt-1"><span>GG</span><span>65 cm</span><span>80 cm</span></div>
+        `;
+    }
+
+    function renderProductTab() {
+      const product = PRODUCTS.find((p) => p.id === state.tabProductId);
+      if (!product) return;
+
+      const requestedColor = state.tabColorKey;
+      const requestedView = state.tabViewIndex;
+      const sw = getColorByKey(requestedColor);
+      const viewsList = getProductViewsForColor(product, requestedColor);
+      const currentView = viewsList[requestedView] || viewsList[0];
+
+      document.getElementById('pt-breadcrumb-section').textContent = product.section === 'feminina' ? 'Seção Feminina' : 'Seção Masculina';
+      document.getElementById('pt-breadcrumb-name').textContent = `${product.baseTitle} (${sw.label})`;
+      document.getElementById('pt-section-tag').textContent = product.section === 'feminina' ? 'Seção Feminina' : 'Seção Masculina';
+      document.getElementById('pt-cut-tag').textContent = product.cutLabel;
+      document.getElementById('pt-title').textContent = `${product.baseTitle} — ${sw.label}`;
+      document.getElementById('pt-desc').textContent = product.description;
+      document.getElementById('pt-color-pill').textContent = `${sw.label} • ${currentView.label}`;
+      document.getElementById('pt-selected-color-label').textContent = sw.label;
+
+      // Cardápio Completo das 9 Cores Oficiais
+      document.getElementById('pt-all-colors').innerHTML = ALL_COLORS.map((c) => {
+        const active = requestedColor === c.key;
+        return `
+          <button
+            onclick="selectTabColor('${c.key}')"
+            class="flex items-center gap-2 px-3 py-2 rounded-xl border text-left transition-all ${active ? 'border-terracotta bg-terracotta/10 text-void font-bold shadow-sm' : 'border-void/15 bg-white hover:border-void/40 text-void/80'}"
+          >
+            <span class="w-4 h-4 rounded-full border border-void/30 shrink-0" style="background-color: ${c.hex};"></span>
+            <span class="text-xs font-display truncate">${c.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Tamanhos
+      document.getElementById('pt-sizes').innerHTML = SIZES.map((sz) => `
+        <button
+          onclick="selectTabSize('${sz}')"
+          class="py-2.5 rounded-xl text-xs font-display font-bold transition-all ${state.tabSize === sz ? 'bg-void text-cotton shadow-sm' : 'bg-[#F4EFE6] text-void/75 hover:bg-void/15'}"
+        >${sz}</button>
+      `).join('');
+
+      // Favorito
+      const favBtn = document.getElementById('pt-fav-btn');
+      const isFav = state.favorites.includes(product.id);
+      favBtn.textContent = isFav ? '♥' : '♡';
+      favBtn.className = isFav
+        ? 'px-4 py-3.5 rounded-full bg-terracotta border border-terracotta text-white text-lg flex items-center justify-center transition-colors'
+        : 'px-4 py-3.5 rounded-full border border-void/20 hover:border-terracotta text-void text-lg flex items-center justify-center transition-colors';
+
+      // Miniaturas dos 3 Ângulos Reais
+      document.getElementById('pt-thumbs').innerHTML = viewsList.map((v, idx) => {
+        const active = idx === requestedView;
+        const src = getImmediatePhotoSrc(product, idx, requestedColor);
+        return `
+          <button
+            onclick="selectTabAngle(${idx})"
+            class="group flex flex-col items-center rounded-xl overflow-hidden border-2 transition-all bg-[#EAE3D7] ${active ? 'border-terracotta shadow-md scale-[1.02]' : 'border-void/10 opacity-80 hover:opacity-100'}"
+          >
+            <div class="w-full aspect-[4/5] overflow-hidden">
+              <img src="${src}" alt="${v.label}" decoding="async" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+            </div>
+            <span class="w-full py-1 text-center text-[10px] font-display font-bold uppercase tracking-wider ${active ? 'bg-terracotta text-white' : 'bg-white text-void'}">
+              ${v.label}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // Foto Principal
+      const mainImg = document.getElementById('pt-main-photo');
+      mainImg.src = getImmediatePhotoSrc(product, requestedView, requestedColor);
+      mainImg.alt = `${product.baseTitle} — ${sw.label} (${currentView.label})`;
+    }
+
+    /* =========================================================================
+       6. FAVORITOS, BUSCA E SACOLA
+       ========================================================================= */
+    function toggleFavorite(productId) {
+      const idx = state.favorites.indexOf(productId);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast('Peça removida dos favoritos.');
+      } else {
+        state.favorites.push(productId);
+        showToast('Peça salva nos seus favoritos.');
+      }
+      const badge = document.getElementById('fav-badge');
+      if (badge) {
+        badge.textContent = state.favorites.length;
+        badge.classList.toggle('hidden', state.favorites.length === 0);
+      }
+      renderCatalog();
+      if (state.tabProductId === productId) renderProductTab();
+    }
+
+    function toggleFavoriteFromTab() {
+      if (state.tabProductId) toggleFavorite(state.tabProductId);
+    }
+
+    function toggleFavoritesFilter() {
+      if (state.favorites.length === 0) {
+        showToast('Clique no coração de uma peça para salvar nos favoritos.');
+        return;
+      }
+      closeProductTab();
+      state.onlyFavorites = !state.onlyFavorites;
+      renderCatalog();
+    }
+
+    function toggleSearchBar() {
+      const bar = document.getElementById('search-bar');
+      if (!bar) return;
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('search-input')?.focus();
+      }
+    }
+
+    function handleSearch(val) {
+      closeProductTab();
+      state.search = val;
+      state.onlyFavorites = false;
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      state.search = '';
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      state.search = '';
+      state.onlyFavorites = false;
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      renderCatalog();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu')?.classList.toggle('hidden');
+    }
+
+    function addFromProductTab() {
+      const product = PRODUCTS.find((p) => p.id === state.tabProductId);
+      if (!product) return;
+      const sw = getColorByKey(state.tabColorKey);
+      const photoUrl = getImmediatePhotoSrc(product, 0, state.tabColorKey);
+
+      const existing = state.cart.find(
+        (item) => item.id === product.id && item.colorKey === state.tabColorKey && item.size === state.tabSize
+      );
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: `${product.baseTitle} — ${sw.label}`,
+          colorKey: state.tabColorKey,
+          colorLabel: sw.label,
+          size: state.tabSize,
+          photoUrl,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`${product.baseTitle} (${sw.label} • ${state.tabSize}) adicionada à sacola!`);
+    }
+
+    function updateQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+
+      const badge = document.getElementById('cart-badge');
+      const drawerCount = document.getElementById('drawer-count');
+      const totalQtyEl = document.getElementById('cart-total-qty');
+      if (badge) badge.textContent = totalItems;
+      if (drawerCount) drawerCount.textContent = totalItems;
+      if (totalQtyEl) totalQtyEl.textContent = `${totalItems} ${totalItems === 1 ? 'peça' : 'peças'}`;
+
+      const list = document.getElementById('cart-items-list');
+      if (!list) return;
+
+      if (state.cart.length === 0) {
+        list.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <p class="font-display font-bold text-base text-cotton">Sua sacola está vazia</p>
+            <p class="text-xs text-cotton/60 mt-1 max-w-xs">Abra uma peça na vitrine, escolha a cor oficial e o tamanho para adicionar aqui.</p>
+            <button onclick="closeCartDrawer()" class="mt-5 px-5 py-2.5 rounded-full bg-terracotta text-white text-xs font-display uppercase tracking-widest">Explorar Vitrine</button>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = state.cart.map((item, idx) => `
+        <div class="flex gap-3.5 bg-void-deep/80 border border-cotton/10 rounded-xl p-3">
+          <div class="w-16 h-20 rounded-lg overflow-hidden shrink-0 bg-[#EAE3D7]">
+            <img src="${item.photoUrl}" alt="${item.name}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-display font-bold text-xs text-cotton leading-snug truncate">${item.name}</h4>
+            <p class="text-[11px] text-cotton/65 mt-0.5">${item.colorLabel} • Tam. ${item.size}</p>
+            <div class="mt-2.5 flex items-center justify-end">
+              <div class="flex items-center gap-2 bg-void rounded-full border border-cotton/15 px-2.5 py-0.5 text-xs">
+                <button onclick="updateQty(${idx}, -1)" class="text-cotton/75 hover:text-terracotta px-1">−</button>
+                <span class="font-semibold text-cotton">${item.qty}</span>
+                <button onclick="updateQty(${idx}, 1)" class="text-cotton/75 hover:text-terracotta px-1">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cart-drawer-backdrop')?.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer-backdrop')?.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleCheckout() {
+      if (state.cart.length === 0) {
+        showToast('Adicione pelo menos uma peça antes de enviar sua seleção.');
+        return;
+      }
+      showToast('Seleção de peças registrada com sucesso!');
+    }
+
+    window.onload = function () {
+      renderBenefitsStrip();
+      renderCatalog();
+      updateCartUI();
+      initSupabaseFromSavedConfig(true);
+    };
+  </script>
+</body>
+</html>
