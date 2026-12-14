@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <title>TAPARIA® — Jiu-Jitsu Brasileiro • Old School Old Rules</title> 
+  <title>TAPARIA® — Jiu-Jitsu Brasileiro • Old School Old Rules</title>
 
   <!-- Google Fonts: Inter, Space Grotesk & Cinzel -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -196,14 +196,6 @@
       </a>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="openFolderUploadModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigojp hover:bg-terracotta border border-cotton/20 text-cotton text-[11px] font-display font-semibold uppercase tracking-[0.12em] transition-all" title="Conectar Supabase e salvar pasta de fotos 4K na nuvem">
-          <svg class="w-4 h-4 text-terracotta-bright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
-          </svg>
-          <span>Nuvem 4K</span>
-          <span id="hd-count-badge" class="hidden bg-terracotta text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">0</span>
-        </button>
-
         <button onclick="toggleSearchBar()" class="p-2 text-cotton/85 hover:text-terracotta transition-colors" aria-label="Buscar peças">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
@@ -297,22 +289,6 @@
   <!-- 5. VITRINE PRINCIPAL (SEÇÃO FEMININA + SEÇÃO MASCULINA) -->
   <main id="vitrine" class="cotton-surface py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
-
-      <!-- Barra de Status das Fotos Originais 4K (aparece ao carregar arquivos) -->
-      <div id="hd-status-banner" class="hidden mb-6 flex flex-wrap items-center justify-between gap-3 bg-indigojp text-cotton px-4 py-3 rounded-xl text-xs shadow-md">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="hd-status-text" class="font-medium"></span>
-        </div>
-        <div class="flex items-center gap-2">
-          <label for="hd-folder-input" class="cursor-pointer px-3 py-1.5 rounded-full bg-cotton/15 hover:bg-cotton/25 text-[10px] font-display font-bold uppercase tracking-wider transition-colors">
-            + Adicionar Mais Fotos
-          </label>
-          <button onclick="clearLocalHdCache()" class="px-3 py-1.5 rounded-full bg-void/40 hover:bg-terracotta text-[10px] font-display font-bold uppercase tracking-wider transition-colors">
-            Restaurar Links
-          </button>
-        </div>
-      </div>
 
       <!-- Banner de Filtro Ativo -->
       <div id="active-filter-banner" class="hidden mb-8 flex items-center justify-between bg-void/5 px-4 py-3 rounded-xl text-xs text-void/85">
@@ -463,110 +439,61 @@
               Construído com a disciplina do tatame e o corte do streetwear contemporâneo.
             </h2>
             <p class="text-sm text-cotton/75 mt-4 leading-relaxed">
-  <!-- MODAL SUBIR PASTA / FOTOS ORIGINAIS 4K + SUPABASE -->
-  <div id="folder-upload-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target === this) closeFolderUploadModal()">
-    <div class="w-full max-w-xl bg-void border border-cotton/15 rounded-2xl p-6 sm:p-7 shadow-2xl text-cotton space-y-4 my-auto">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <span class="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-terracotta">Supabase Storage • Nuvem Permanente</span>
-          <h3 class="font-display font-bold text-xl text-cotton mt-0.5">Salvar Fotos 4K no Supabase</h3>
-        </div>
-        <button onclick="closeFolderUploadModal()" class="w-8 h-8 rounded-full border border-cotton/15 text-cotton/75 hover:text-terracotta flex items-center justify-center">✕</button>
-      </div>
-
-      <!-- Credenciais Supabase -->
-      <div class="bg-void-deep/90 border border-cotton/10 rounded-xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-display font-bold uppercase tracking-wider text-terracotta-bright">1. Conexão com seu Projeto Supabase</span>
-          <span id="sb-conn-status" class="text-[10px] font-display uppercase tracking-wider text-cotton/60">Não conectado</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[10px] uppercase tracking-wider text-cotton/65 mb-1">Project URL</label>
-            <input id="sb-url-input" type="url" placeholder="https://seuprojeto.supabase.co" class="w-full bg-void border border-cotton/15 rounded-lg px-3 py-2 text-xs text-cotton placeholder-cotton/35 focus:outline-none focus:border-terracotta" />
+              A TAPARIA® nasce para vestir quem respeita o processo: acordar cedo, treinar pesado e carregar a postura da arte suave na rua sem precisar gritar. Cada peça passa por lavanderia amaciada, pré-encolhimento e acabamento de bordado em alta definição.
+            </p>
           </div>
-          <div>
-            <label class="block text-[10px] uppercase tracking-wider text-cotton/65 mb-1">Anon Public Key</label>
-            <input id="sb-key-input" type="password" placeholder="eyJhbGciOiJIUzI1NiIs..." class="w-full bg-void border border-cotton/15 rounded-lg px-3 py-2 text-xs text-cotton placeholder-cotton/35 focus:outline-none focus:border-terracotta" />
+
+          <div class="lg:col-span-5 grid grid-cols-1 gap-3.5">
+            <div class="bg-void/55 border border-cotton/10 rounded-xl p-4">
+              <div class="font-display font-bold text-base text-terracotta-bright">Acabamento Limpo &amp; Estruturado</div>
+              <p class="text-xs text-cotton/70 mt-1">Assinatura TAPARIA® discreta no peito e estampa completa nas costas.</p>
+            </div>
+            <div class="bg-void/55 border border-cotton/10 rounded-xl p-4">
+              <div class="font-display font-bold text-base text-terracotta-bright">Algodão Penteado Premium</div>
+              <p class="text-xs text-cotton/70 mt-1">Malha encorpada de toque macio, pré-encolhida e resistente.</p>
+            </div>
           </div>
         </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <div class="flex items-center gap-2">
-            <span class="text-[10px] text-cotton/60">Bucket público:</span>
-            <input id="sb-bucket-input" type="text" value="taparia-4k" class="w-28 bg-void border border-cotton/15 rounded-md px-2 py-1 text-[11px] text-cotton font-mono focus:outline-none focus:border-terracotta" />
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="toggleSqlGuide()" class="px-3 py-1.5 rounded-lg border border-cotton/15 hover:border-terracotta text-[10px] font-display font-bold uppercase tracking-wider text-cotton/80">
-              Ver SQL do Bucket
-            </button>
-            <button onclick="saveAndConnectSupabase()" class="px-4 py-1.5 rounded-lg bg-terracotta hover:bg-terracotta-bright text-white text-[10px] font-display font-bold uppercase tracking-wider transition-colors">
-              Conectar &amp; Sincronizar
-            </button>
-          </div>
-        </div>
-
-        <!-- SQL Rápido para criar Bucket Público e Políticas no Supabase -->
-        <div id="sb-sql-guide" class="hidden pt-2 border-t border-cotton/10 space-y-2">
-          <div class="flex items-center justify-between text-[10px] text-cotton/75">
-            <span>Cole no <strong>SQL Editor</strong> do seu Supabase e clique em <strong>Run</strong> (apenas 1 vez):</span>
-            <button onclick="copySupabaseSql()" class="text-terracotta-bright font-bold hover:underline">Copiar SQL</button>
-          </div>
-          <pre id="sb-sql-code" class="bg-black/60 border border-cotton/10 rounded-lg p-2.5 text-[10px] font-mono text-emerald-300 overflow-x-auto select-all leading-relaxed">insert into storage.buckets (id, name, public)
-values ('taparia-4k', 'taparia-4k', true)
-on conflict (id) do update set public = true;
-
-create policy "Taparia Public Read" on storage.objects
-for select using (bucket_id = 'taparia-4k');
-
-create policy "Taparia Public Upload" on storage.objects
-for insert with check (bucket_id = 'taparia-4k');
-
-create policy "Taparia Public Update" on storage.objects
-for update using (bucket_id = 'taparia-4k');</pre>
-        </div>
-      </div>
-
-      <!-- Passo 2: Enviar Pasta / Arquivos para o Supabase Storage -->
-      <div class="space-y-2">
-        <span class="block text-[11px] font-display font-bold uppercase tracking-wider text-terracotta-bright">2. Enviar Pasta de Fotos Originais (Salva na Nuvem)</span>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label class="cursor-pointer flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl bg-terracotta hover:bg-terracotta-bright text-white text-center transition-all shadow-lg shadow-terracotta/25">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
-            </svg>
-            <span class="font-display font-bold text-xs uppercase tracking-wider">Enviar Pasta Inteira</span>
-            <span class="text-[10px] text-white/85">Sobe direto para o Supabase</span>
-            <input type="file" webkitdirectory directory multiple accept="image/*" onchange="handleLocalFolderFiles(this.files)" class="hidden" />
-          </label>
-
-          <label class="cursor-pointer flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl bg-indigojp hover:bg-indigojp-light border border-cotton/20 text-cotton text-center transition-all">
-            <svg class="w-6 h-6 text-terracotta-bright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <span class="font-display font-bold text-xs uppercase tracking-wider">Enviar Várias Fotos</span>
-            <span class="text-[10px] text-cotton/70">Ctrl+A na pasta / galeria</span>
-            <input type="file" multiple accept="image/*" onchange="handleLocalFolderFiles(this.files)" class="hidden" />
-          </label>
-        </div>
-      </div>
-
-      <!-- Barra de Progresso do Upload na Nuvem -->
-      <div id="sb-progress-wrap" class="hidden space-y-1.5">
-        <div class="flex justify-between text-[11px] font-display">
-          <span id="sb-progress-label" class="text-terracotta-bright font-bold">Enviando para o Supabase...</span>
-          <span id="sb-progress-pct" class="text-cotton">0%</span>
-        </div>
-        <div class="w-full h-2 bg-void-deep rounded-full overflow-hidden border border-cotton/10">
-          <div id="sb-progress-bar" class="h-full bg-terracotta transition-all duration-200" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <div id="folder-upload-status" class="text-xs text-cotton/75 bg-void-deep/90 border border-cotton/10 rounded-xl p-3.5">
-        Conecte seu Supabase acima para salvar as fotos permanentemente na nuvem.
       </div>
     </div>
+  </section>
+
+  <!-- 8. RODAPÉ OFICIAL -->
+  <footer class="border-t border-cotton/10 bg-void-deep/90 py-10 px-4 sm:px-8 text-center text-xs text-cotton/60">
+    <div class="font-display font-bold text-lg tracking-[0.26em] text-cotton">TAPARIA®</div>
+    <p class="mt-2">Jiu-Jitsu Brasileiro • Old School Old Rules</p>
+    <p class="mt-4 text-[11px] text-cotton/45">© 2026 TAPARIA®. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- GAVETA LATERAL DA SACOLA (SEM PREÇOS) -->
+  <div id="cart-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end" onclick="if(event.target === this) closeCartDrawer()">
+    <aside class="w-full max-w-md bg-void border-l border-cotton/15 h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-cotton/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-base uppercase tracking-[0.18em] text-cotton">Sua Sacola (<span id="drawer-count">0</span>)</h3>
+          <p class="text-[11px] text-cotton/60 mt-0.5">Seleção de peças • 1ª troca grátis</p>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full border border-cotton/15 text-cotton/80 hover:text-terracotta flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <div class="p-5 border-t border-cotton/10 bg-void-deep space-y-3">
+        <div class="flex items-center justify-between text-xs text-cotton/75">
+          <span>Total selecionado</span>
+          <span id="cart-total-qty" class="font-semibold text-cotton">0 peças</span>
+        </div>
+        <button onclick="handleCheckout()" class="w-full bg-terracotta hover:bg-terracotta-bright text-white py-3.5 rounded-full font-display font-semibold text-xs uppercase tracking-[0.18em] transition-all">
+          Confirmar Seleção
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- TOAST DE FEEDBACK -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-void border border-terracotta/60 text-cotton px-5 py-3 rounded-xl shadow-2xl text-xs font-display tracking-wide flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+    <span id="toast-message"></span>
   </div>
 
   <script>
@@ -595,7 +522,7 @@ for update using (bucket_id = 'taparia-4k');</pre>
        2. CATÁLOGO OFICIAL TAPARIA® — 81 FOTOS REAIS DA SEÇÃO FEMININA
        ========================================================================= */
     const PRODUCTS = [
-      // 1. BABY LOOK FEMININA (27 fotos reais nas 9 cores)
+      <!-- 1. BABY LOOK FEMININA (27 fotos reais nas 9 cores) -->
       {
         id: 'fem-babylook-taparia',
         section: 'feminina',
@@ -604,55 +531,55 @@ for update using (bucket_id = 'taparia-4k');</pre>
         baseColorKey: 'branco',
         description: 'Camiseta Baby Look feminina em algodão penteado macio com modelagem acinturada, triângulo minimalista no peito esquerdo e assinatura completa TAPARIA® nas costas.',
         views: [
-          { label: 'Frente', url: 'https://i.postimg.cc/TKppxCVN/BABY-LOOK-BRANCA-FRENTE.jpg' },
-          { label: 'Costas', url: 'https://i.postimg.cc/Mnvvwd7F/BABY-LOOK-BRANCA-COSTAS.jpg' },
-          { label: 'Macro',  url: 'https://i.postimg.cc/mPtt48Ym/BABY-LOOK-BRANCA-MACRO-TECIDO.jpg' }
+          { label: 'Frente', url: 'https://i.postimg.cc/SxG8WPJ4/BABY-LOOK-BRANCA-FRENTE.jpg' },
+          { label: 'Costas', url: 'https://i.postimg.cc/Z5L3rQC4/BABY-LOOK-BRANCA-COSTAS.jpg' },
+          { label: 'Macro',  url: 'https://i.postimg.cc/13K6pdf1/BABY-LOOK-BRANCA-MACRO-TECIDO.jpg' }
         ],
         colorViews: {
           'branco': [
-            { label: 'Frente', url: 'https://i.postimg.cc/TKppxCVN/BABY-LOOK-BRANCA-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/Mnvvwd7F/BABY-LOOK-BRANCA-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/mPtt48Ym/BABY-LOOK-BRANCA-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/SxG8WPJ4/BABY-LOOK-BRANCA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/Z5L3rQC4/BABY-LOOK-BRANCA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/13K6pdf1/BABY-LOOK-BRANCA-MACRO-TECIDO.jpg' }
           ],
           'azul-royal': [
-            { label: 'Frente', url: 'https://i.postimg.cc/TKppxCV0/BABY-LOOK-AZUL-ROYAL-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/Mnvvwd7t/BABY-LOOK-AZUL-ROYAL-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/bZssP3xT/BABY-LOOK-AZUL-ROYAL-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/zGkWnQ3s/BABY-LOOK-AZUL-ROYAL-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/SxG8WPJ0/BABY-LOOK-AZUL-ROYAL-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/pLB8DSyg/BABY-LOOK-AZUL-ROYAL-MACRO-TECIDO.jpg' }
           ],
           'roxo': [
-            { label: 'Frente', url: 'https://i.postimg.cc/BjXX3MTC/BABY-LOOK-FRENTE-ROXA.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/BjXX3MTB/BABY-LOOK-ROXA-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/CRzz0mGH/BABY-LOOK-ROXA-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/0yCmp4rh/BABY-LOOK-FRENTE-ROXA.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/RZTfcYqy/BABY-LOOK-ROXA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/Cx4Dj2dt/BABY-LOOK-ROXA-MACRO-TECIDO.jpg' }
           ],
           'marrom': [
-            { label: 'Frente', url: 'https://i.postimg.cc/G4HHRqFY/BABY-LOOK-MARROM-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/DS88hBrG/BABY-LOOK-MARROM-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/Vd7d23CR/BABY-LOOK-MARROM-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/jShNz1C8/BABY-LOOK-MARROM-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/MpYRyLX9/BABY-LOOK-MARROM-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/bwPkSPYK/BABY-LOOK-MARROM-MACRO-TECIDO.jpg' }
           ],
           'preto': [
-            { label: 'Frente', url: 'https://i.postimg.cc/XrppWQfw/BABY-LOOK-PRETA-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/sMvvzwYY/BABY-LOOK-PRETA-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/87jjGtRL/BABY-LOOK-PRETA-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/dV9d8fDS/BABY-LOOK-PRETA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/FHxcj61B/BABY-LOOK-PRETA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/W17rMytY/BABY-LOOK-PRETA-MACRO-TECIDO.jpg' }
           ],
           'bege': [
-            { label: 'Frente', url: 'https://i.postimg.cc/Wh9hxQkG/BABY-LOOK-BEGE-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/6yHyFDvZ/BABY-LOOK-BEGE-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/gnMn1fZZ/BABY-LOOK-BEGE-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/fRsmSsWr/BABY-LOOK-BEGE-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/52JLQJ9s/BABY-LOOK-BEGE-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/0yvDKv5c/BABY-LOOK-BEGE-MACRO-TECIDO.jpg' }
           ],
           'indigo': [
-            { label: 'Frente', url: 'https://i.postimg.cc/56P6DZCQ/BABY-LOOK-INDIGO-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/QH6HvRTW/BABY-LOOK-INDIGO-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/ZCfCX1dB/BABY-LOOK-INDIGO-MACRO-PROCESSO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/pLvz5vVC/BABY-LOOK-INDIGO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/x1QMNQjg/BABY-LOOK-INDIGO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/GmRGTR3Q/BABY-LOOK-INDIGO-MACRO-PROCESSO.jpg' }
           ],
           'terracota': [
-            { label: 'Frente', url: 'https://i.postimg.cc/crDrPVnK/BABY-LOOK-TERRACOTA-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/RNPN2jH0/BABY-LOOK-TERRACOTA-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/KR9RCdMz/BABY-LOOK-TERRACOTA-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/Cx0kn0M4/BABY-LOOK-TERRACOTA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/pLvz5vVK/BABY-LOOK-TERRCOTA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/bwPkSPYQ/BABY-LOOK-TERRACOTA-MACRO-TECIDO.jpg' }
           ],
           'verde-militar': [
-            { label: 'Frente', url: 'https://i.postimg.cc/tYrY8LxR/BABY-LOOK-VERDE-MILITAR-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/bs6s4Ktw/BABY-LOOK-VERDE-MILITAR-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/F7P7w2L9/BABY-LOOK-VERDE-MILITAR-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/mg4C14Z9/BABY-LOOK-VERDE-MILITAR-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/bwPkSPYk/BABY-LOOK-VERDE-MILITAR-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/P5HYvHf8/BABY-LOOK-VERDE-MILITAR-MACRO-TECIDO.jpg' }
           ]
         }
       },
@@ -666,55 +593,55 @@ for update using (bucket_id = 'taparia-4k');</pre>
         baseColorKey: 'roxo',
         description: 'Rashguard feminina manga longa de alta compressão com costuras anatômicas anti-atrito, elasticidade em 4 direções, triângulo no peito e estampa completa TAPARIA® nas costas.',
         views: [
-          { label: 'Frente', url: 'https://i.postimg.cc/7fzWRycV/RASGUARD-ROXO-FRENTE.jpg' },
-          { label: 'Costas', url: 'https://i.postimg.cc/WhZHyPK7/RASGUARD-ROXO-COSTAS.jpg' },
-          { label: 'Macro',  url: 'https://i.postimg.cc/ppj6St7Y/RASGUARD-ROXO-MACRO-TECIDO.jpg' }
+          { label: 'Frente', url: 'https://i.postimg.cc/8PXgjpmq/RASGUARD-ROXO-FRENTE.jpg' },
+          { label: 'Costas', url: 'https://i.postimg.cc/J4YCGr5S/RASGUARD-ROXO-COSTAS.jpg' },
+          { label: 'Macro',  url: 'https://i.postimg.cc/VLZPdfWT/RASGUARD-ROXO-MACRO-TECIDO.jpg' }
         ],
         colorViews: {
           'branco': [
-            { label: 'Frente', url: 'https://i.postimg.cc/VdtVhcTp/RASGUARD-BRANCA-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/BXFVzGyz/RASGUARD-BRANCA-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/qzK5FdYD/RASGUARD-BRANCA-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/xTpVcfPf/RASGUARD-BRANCA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/8PXgjpbT/RASGUARD-BRANCA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/65bxyWhK/RASGUARD-BRANCA-MACRO-TECIDO.jpg' }
           ],
           'azul-royal': [
-            { label: 'Frente', url: 'https://i.postimg.cc/QH7yzrP4/RASGUARD-AZUL-ROYAL-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/Xp5zP0hs/RASGUARD-AZUL-ROYAL-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/fJdrPhFC/RASGUARD-AZUL-ROYAL-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/vH2wcYvs/RASGUARD-AZUL-ROYAL-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/pXcMpWBM/RASGUARD-AZUL-ROYAL-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/65bxyWfk/RASGUARD-AZUL-ROYAL-MACRO-TECIDO.jpg' }
           ],
           'roxo': [
-            { label: 'Frente', url: 'https://i.postimg.cc/7fzWRycV/RASGUARD-ROXO-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/WhZHyPK7/RASGUARD-ROXO-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/ppj6St7Y/RASGUARD-ROXO-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/8PXgjpmq/RASGUARD-ROXO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/J4YCGr5S/RASGUARD-ROXO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/VLZPdfWT/RASGUARD-ROXO-MACRO-TECIDO.jpg' }
           ],
           'marrom': [
-            { label: 'Frente', url: 'https://i.postimg.cc/Xp5zP0hf/RASGUARD-MARROM-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/vcnNKdj5/RASGUARD-MARROM-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/vcnNKdjW/RASGUARD-MARROM-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/kXYPBJvp/RASGUARD-MARROM-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/zX2YVzF2/RASGUARD-MARROM-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/Dyp38vPY/RASGUARD-MARROM-MACRO-TECIDO.jpg' }
           ],
           'preto': [
-            { label: 'Frente', url: 'https://i.postimg.cc/fJdrPhFm/RASGUARD-PRETA-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/7fzWRycT/RASGUARD-PRETA-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/zVhcQ1MH/RASGUARD-PRETA-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/9FgHrmY8/RASGUARD-PRETA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/QxYZH8JS/RASGUARD-PRETA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/TYNvpdJ0/RASGUARD-PRETA-MACRO-TECIDO.jpg' }
           ],
           'bege': [
-            { label: 'Frente', url: 'https://i.postimg.cc/Z02QjqfN/RASGUARD-BEGE-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/YjZP8SX0/RASGUARD-BEGE-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/w3ZrFBW3/RASGUARD-BEGE-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/gk2PzX8g/RASGUARD-BEGE-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/BQnGSLHT/RASGUARD-BEGE-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/FsHQrd3b/RASGUARD-BEGE-MACRO-TECIDO.jpg' }
           ],
           'indigo': [
-            { label: 'Frente', url: 'https://i.postimg.cc/kDzHw5j4/RASGUARD-JAPONES-INDIGO-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/bdW5Lv6s/RASGUARD-JAPONES-INDIGO-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/hh6YMGCc/RASGUARD-JAPONES-INDIGO-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/c4LNxgwQ/RASGUARD-JAPONES-INDIGO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/dtVKskrm/RASGUARD-JAPONES-INDIGO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/Nfjws9m9/RASGUARD-JAPONES-INDIGO-MACRO-TECIDO.jpg' }
           ],
           'terracota': [
-            { label: 'Frente', url: 'https://i.postimg.cc/cr3bzNjg/RASHGUARD-TERRACOTA-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/56zRrMGH/RASGUARD-TERRACOTA-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/NLSnb0N7/RASGUARD-TERRACOTA-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/QxYZH8Jb/RASHGUARD-TERRACOTA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/4N2RmfQ1/RASGUARD-TERRACOTA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/MKp86MV4/RASGUARD-TERRACOTA-MACRO-TECIDO.jpg' }
           ],
           'verde-militar': [
-            { label: 'Frente', url: 'https://i.postimg.cc/LhwWvsyj/RASGUARD-VERDE-MILITAR-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/vDkKXmPf/RASGUARD-VERDE-MILITAR-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/CdX2JKvj/RASGUARD-VER-MILITAR-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/CLxVhBkr/RASGUARD-VERDE-MILITAR-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/ZK5hbBp7/RASGUARD-VERDE-MILITAR-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/kXgdJ6Kh/RASGUARD-VER-MILITAR-MACRO-TECIDO.jpg' }
           ]
         }
       },
@@ -728,55 +655,55 @@ for update using (bucket_id = 'taparia-4k');</pre>
         baseColorKey: 'indigo',
         description: 'Moletom canguru feminino estruturado com capuz duplo, interior flanelado macio, bolso frontal, triângulo minimalista no peito esquerdo e assinatura completa TAPARIA® nas costas.',
         views: [
-          { label: 'Frente', url: 'https://i.postimg.cc/7GbBnv0T/MOLETOM-INDIGO-JAPONES-FRENTE.jpg' },
-          { label: 'Costas', url: 'https://i.postimg.cc/2b3H7phb/MOLETOM-INDIGO-JAPONES-COSTAS.jpg' },
-          { label: 'Macro',  url: 'https://i.postimg.cc/Fd1PVt3Y/MOLETOM-INDIGO-JAPONES-MACRO-TECIDO.jpg' }
+          { label: 'Frente', url: 'https://i.postimg.cc/mDy0RBrV/MOLETOM-INDIGO-JAPONES-FRENTE.jpg' },
+          { label: 'Costas', url: 'https://i.postimg.cc/LX3rR2sT/MOLETOM-INDIGO-JAPONES-COSTAS.jpg' },
+          { label: 'Macro',  url: 'https://i.postimg.cc/d1jzvw0j/MOLETOM-INDIGO-JAPONES-MACRO-TECIDO.jpg' }
         ],
         colorViews: {
           'branco': [
-            { label: 'Frente', url: 'https://i.postimg.cc/ZBgwffxM/MOLETOM-BRANCO-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/CBtcvvs2/MOLETOM-BRANCO-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/G8NXMMxS/MOLETOM-BRANCO-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/tJR84wZp/MOLETOM-BRANCO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/rsy7w30q/MOLETOM-BRANCO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/4y4jxq7Z/MOLETOM-BRANCO-MACRO-TECIDO.jpg' }
           ],
           'azul-royal': [
-            { label: 'Frente', url: 'https://i.postimg.cc/0M3Vtt0W/MOLETOM-AZUL-ROYAL-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/jw9M884M/MOLETON-AZUL-ROYAL-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/KkV099D9/MOLETON-AZUL-ROYAL-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/mkZKgJzs/MOLETOM-AZUL-ROYAL-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/fyW1RptQ/MOLETON-AZUL-ROYAL-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/XqNtYmG0/MOLETON-AZUL-ROYAL-MACRO-TECIDO.jpg' }
           ],
           'roxo': [
-            { label: 'Frente', url: 'https://i.postimg.cc/YGVdXXzb/MOLETOM-ROXO-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/cg6DBqwk/MOLETOM-ROXO-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/CBdvsykv/MOLETOM-ROXO-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/BbZRnkL9/MOLETOM-ROXO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/d1jzvw1F/MOLETOM-ROXO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/TwJZGfwX/MOLETOM-ROXO-MACRO-TECIDO.jpg' }
           ],
           'marrom': [
-            { label: 'Frente', url: 'https://i.postimg.cc/DJmCPVLc/MOLETOM-MARROM-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/BLthBWHT/MOLETOM-MARROM-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/mzhdyxCQ/MOLETOM-MARROM-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/k4vk9q5L/MOLETOM-MARROM-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/bJ9K8pvB/MOLETOM-MARROM-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/TwJZGfPH/MOLETOM-MARROM-MACRO-TECIDO.jpg' }
           ],
           'preto': [
-            { label: 'Frente', url: 'https://i.postimg.cc/phy0JNzs/MOLETOM-PRETO-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/tZ7rN0W2/MOLETOM-PRETO-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/vgDPtRfh/MOLETOM-PRETO-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/TwJZGfwv/MOLETOM-PRETO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/d1jzvw1P/MOLETOM-PRETO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/TwJZGfPz/MOLETOM-PRETO-MACRO-TECIDO.jpg' }
           ],
           'bege': [
-            { label: 'Frente', url: 'https://i.postimg.cc/TLhkJ8gg/MOLETOM-BEGE-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/r0zhN6xW/MOLETOM-BEGE-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/sQ1n4F7W/MOLETOM-BEGE-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/Jn59mMh6/MOLETOM-BEGE-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/V6W31mN7/MOLETOM-BEGE-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/1trLPszv/MOLETOM-BEGE-MACRO-TECIDO.jpg' }
           ],
           'indigo': [
-            { label: 'Frente', url: 'https://i.postimg.cc/7GbBnv0T/MOLETOM-INDIGO-JAPONES-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/2b3H7phb/MOLETOM-INDIGO-JAPONES-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/Fd1PVt3Y/MOLETOM-INDIGO-JAPONES-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/mDy0RBrV/MOLETOM-INDIGO-JAPONES-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/LX3rR2sT/MOLETOM-INDIGO-JAPONES-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/d1jzvw0j/MOLETOM-INDIGO-JAPONES-MACRO-TECIDO.jpg' }
           ],
           'terracota': [
-            { label: 'Frente', url: 'https://i.postimg.cc/47n8QCVK/MOLETOM-TERRACOTA-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/PpN6QGYq/MOLETOM-TERRACOTA-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/qhgmxfyv/MOLETOM-TERRACOTA-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/pTJgxRdB/MOLETOM-TERRACOTA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/267Pmr5n/MOLETOM-TERRACOTA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/bJ9K8pvk/MOLETOM-TERRACOTA-MACRO-TECIDO.jpg' }
           ],
           'verde-militar': [
-            { label: 'Frente', url: 'https://i.postimg.cc/zLxthDbW/MOLETOM-VERDE-MILITAR-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/kVT1SM6S/MOLETOM-VERDE-MILITAR-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/bGmCnYDS/MOLETOM-VERDE-MILITAR-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/gJWffnGM/MOLETOM-VERDE-MILITAR-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/wvpSS79w/MOLETOM-VERDE-MILITAR-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/tTjLLY9k/MOLETOM-VERDE-MILITAR-MACRO-TECIDO.jpg' }
           ]
         }
       }
@@ -819,123 +746,23 @@ for update using (bucket_id = 'taparia-4k');</pre>
       return product.views;
     }
 
-    // Mapa em memória de fotos originais 4K carregadas pelo usuário (Jeito 2)
-    const LOCAL_HD_OVERRIDES = {};
-
-    function normalizeFileKey(rawName) {
-      return String(rawName || '')
-        .toUpperCase()
-        .replace(/^.*[\\/]/, '')
-        .replace(/\.[A-Z0-9]+$/, '')
-        .replace(/RASHGUARD/g, 'RASGUARD')
-        .replace(/MOLETON/g, 'MOLETOM')
-        .replace(/JAPONES-/g, '')
-        .replace(/-JAPONES/g, '')
-        .replace(/VER-MILITAR/g, 'VERDE-MILITAR')
-        .replace(/MACRO-PROCESSO/g, 'MACRO-TECIDO')
-        .replace(/FRENTE-ROXA/g, 'ROXA-FRENTE')
-        .replace(/[^A-Z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '');
-    }
-
-    function handleLocalHdBatch(fileList) {
-      if (!fileList || fileList.length === 0) return;
-
-      // Indexa todos os slots de URLs existentes no catálogo pelo nome normalizado
-      const catalogIndex = {};
-      PRODUCTS.forEach((prod) => {
-        if (prod.colorViews) {
-          Object.values(prod.colorViews).forEach((viewsArr) => {
-            viewsArr.forEach((v) => {
-              const norm = normalizeFileKey(v.url);
-              if (!catalogIndex[norm]) catalogIndex[norm] = [];
-              catalogIndex[norm].push(v.url);
-            });
-          });
-        }
-      });
-
-      let matchedSlots = 0;
-      let matchedFiles = 0;
-
-      Array.from(fileList).forEach((file) => {
-        if (!file.type.startsWith('image/')) return;
-        const normFile = normalizeFileKey(file.name);
-        const targetUrls = catalogIndex[normFile];
-        if (targetUrls && targetUrls.length > 0) {
-          const blobUrl = URL.createObjectURL(file);
-          targetUrls.forEach((origUrl) => {
-            LOCAL_HD_OVERRIDES[origUrl] = blobUrl;
-            matchedSlots++;
-          });
-          matchedFiles++;
-        }
-      });
-
-      const totalMatched = Object.keys(LOCAL_HD_OVERRIDES).length;
-      const badge = document.getElementById('hd-counter-badge');
-      const statusBanner = document.getElementById('hd-status-banner');
-      const statusText = document.getElementById('hd-status-text');
-
-      if (badge) {
-        badge.textContent = totalMatched;
-        badge.classList.toggle('hidden', totalMatched === 0);
-      }
-
-      if (statusBanner && statusText && totalMatched > 0) {
-        statusBanner.classList.remove('hidden');
-        statusText.textContent = `${totalMatched} de 81 fotos da vitrine atualizadas para resolução 4K original sem compressão!`;
-      }
-
-      renderCatalog();
-      if (state.tabProductId) renderProductTab();
-      updateCartUI();
-
-      if (matchedFiles > 0) {
-        showToast(`${matchedFiles} foto(s) original(is) em 4K vinculada(s) automaticamente!`);
-      } else {
-        showToast('Nenhum arquivo correspondeu aos nomes (ex: BABY-LOOK-BRANCA-FRENTE.jpg).');
-      }
-    }
-
-    function clearLocalHdCache() {
-      Object.values(LOCAL_HD_OVERRIDES).forEach((u) => {
-        try { URL.revokeObjectURL(u); } catch (e) {}
-      });
-      Object.keys(LOCAL_HD_OVERRIDES).forEach((k) => delete LOCAL_HD_OVERRIDES[k]);
-      document.getElementById('hd-counter-badge')?.classList.add('hidden');
-      document.getElementById('hd-status-banner')?.classList.add('hidden');
-      const input = document.getElementById('hd-folder-input');
-      if (input) input.value = '';
-      renderCatalog();
-      if (state.tabProductId) renderProductTab();
-      showToast('Links originais restaurados.');
-    }
-
-    function getImmediatePhotoSrc(product, viewIndex, colorKey) {
-      const effectiveColor = colorKey || product.baseColorKey;
-      const viewsList = getProductViewsForColor(product, effectiveColor);
-      const view = viewsList[viewIndex] || viewsList[0];
-      return LOCAL_HD_OVERRIDES[view.url] || view.url;
-    }
-
     /* =========================================================================
-       4. ESTADO DA LOJA E RENDERIZAÇÃO DA VITRINE
+       4. CONEXÃO INTERNA SUPABASE (SILENCIOSA) & ESTADO DA LOJA
        ========================================================================= */
+    const SUPABASE_CONFIG = {
+      url: 'https://bscglnwsucbgjzvnfgsg.supabase.co',
+      key: 'sb_publishable_bHasiqqpBTSxWj6IgzPWpA_F8Mr8GPY',
+      bucket: 'taparia-4k'
+    };
+
     const state = {
       search: '',
       onlyFavorites: false,
       favorites: [],
       cart: [],
       cardState: {},
-      localPhotoMap: {},
       cloudPhotoMap: {},
       supabaseClient: null,
-      supabaseConfig: {
-        url: localStorage.getItem('taparia_sb_url') || '',
-        key: localStorage.getItem('taparia_sb_key') || '',
-        bucket: localStorage.getItem('taparia_sb_bucket') || 'taparia-4k'
-      },
       tabProductId: null,
       tabColorKey: 'branco',
       tabViewIndex: 0,
@@ -943,113 +770,56 @@ for update using (bucket_id = 'taparia-4k');</pre>
       tabZoomed: false
     };
 
-    function openFolderUploadModal() {
-      const urlInput = document.getElementById('sb-url-input');
-      const keyInput = document.getElementById('sb-key-input');
-      const bucketInput = document.getElementById('sb-bucket-input');
-      if (urlInput) urlInput.value = state.supabaseConfig.url;
-      if (keyInput) keyInput.value = state.supabaseConfig.key;
-      if (bucketInput) bucketInput.value = state.supabaseConfig.bucket;
-      document.getElementById('folder-upload-modal')?.classList.remove('hidden');
-    }
+    function detectFileSlot(fileName) {
+      const upper = String(fileName || '')
+        .toUpperCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
 
-    function closeFolderUploadModal() {
-      document.getElementById('folder-upload-modal')?.classList.add('hidden');
-    }
-
-    function toggleSqlGuide() {
-      document.getElementById('sb-sql-guide')?.classList.toggle('hidden');
-    }
-
-    function copySupabaseSql() {
-      const sqlEl = document.getElementById('sb-sql-code');
-      if (!sqlEl) return;
-      const ta = document.createElement('textarea');
-      ta.value = sqlEl.textContent;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('SQL copiado! Cole no SQL Editor do Supabase e clique em Run.');
-    }
-
-    function updateHdCounterBadge() {
-      const merged = { ...state.cloudPhotoMap, ...state.localPhotoMap };
-      const totalLoaded = Object.keys(merged).length;
-      const badge = document.getElementById('hd-count-badge');
-      if (badge) {
-        badge.textContent = totalLoaded;
-        badge.classList.toggle('hidden', totalLoaded === 0);
+      let productId = null;
+      if (upper.includes('BABY')) {
+        productId = 'fem-babylook-taparia';
+      } else if (upper.includes('RASGUARD') || upper.includes('RASHGUARD')) {
+        productId = 'fem-rashguard-taparia';
+      } else if (upper.includes('MOLETOM') || upper.includes('MOLETON')) {
+        productId = 'fem-moletom-taparia';
       }
+      if (!productId) return null;
+
+      let colorKey = null;
+      if (upper.includes('BRANC')) colorKey = 'branco';
+      else if (upper.includes('AZUL')) colorKey = 'azul-royal';
+      else if (upper.includes('ROX')) colorKey = 'roxo';
+      else if (upper.includes('MARROM')) colorKey = 'marrom';
+      else if (upper.includes('PRET')) colorKey = 'preto';
+      else if (upper.includes('BEGE')) colorKey = 'bege';
+      else if (upper.includes('INDIGO')) colorKey = 'indigo';
+      else if (upper.includes('TERRACOTA')) colorKey = 'terracota';
+      else if (upper.includes('VERDE') || upper.includes('MILITAR')) colorKey = 'verde-militar';
+      if (!colorKey) return null;
+
+      let viewIndex = 0;
+      if (upper.includes('COSTAS')) viewIndex = 1;
+      else if (upper.includes('MACRO')) viewIndex = 2;
+      else if (upper.includes('FRENTE')) viewIndex = 0;
+
+      return { productId, colorKey, viewIndex };
     }
 
-    async function initSupabaseFromSavedConfig(silent = false) {
-      const { url, key, bucket } = state.supabaseConfig;
-      const connStatus = document.getElementById('sb-conn-status');
-      if (!url || !key || !window.supabase) {
-        if (connStatus) connStatus.textContent = 'Não conectado';
-        return false;
-      }
-
+    async function initSupabaseSilently() {
+      if (!window.supabase) return;
       try {
-        state.supabaseClient = window.supabase.createClient(url.trim(), key.trim());
-        if (connStatus) {
-          connStatus.textContent = 'Conectado • Sincronizado';
-          connStatus.className = 'text-[10px] font-display font-bold uppercase tracking-wider text-emerald-400';
-        }
-        await syncPhotosFromSupabase(silent);
-        return true;
-      } catch (err) {
-        if (connStatus) {
-          connStatus.textContent = 'Erro na conexão';
-          connStatus.className = 'text-[10px] font-display font-bold uppercase tracking-wider text-terracotta-bright';
-        }
-        if (!silent) showToast('Não foi possível conectar ao Supabase. Verifique URL e Anon Key.');
-        return false;
-      }
-    }
+        state.supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.key);
+        const { data: files, error } = await state.supabaseClient.storage
+          .from(SUPABASE_CONFIG.bucket)
+          .list('', { limit: 500, sortBy: { column: 'name', order: 'asc' } });
 
-    async function saveAndConnectSupabase() {
-      const url = (document.getElementById('sb-url-input')?.value || '').trim();
-      const key = (document.getElementById('sb-key-input')?.value || '').trim();
-      const bucket = (document.getElementById('sb-bucket-input')?.value || 'taparia-4k').trim() || 'taparia-4k';
-
-      if (!url || !key) {
-        showToast('Preencha a Project URL e a Anon Public Key do Supabase.');
-        return;
-      }
-
-      state.supabaseConfig = { url, key, bucket };
-      localStorage.setItem('taparia_sb_url', url);
-      localStorage.setItem('taparia_sb_key', key);
-      localStorage.setItem('taparia_sb_bucket', bucket);
-
-      await initSupabaseFromSavedConfig(false);
-    }
-
-    async function syncPhotosFromSupabase(silent = true) {
-      if (!state.supabaseClient) return;
-      const bucket = state.supabaseConfig.bucket;
-      const statusEl = document.getElementById('folder-upload-status');
-
-      try {
-        const { data: files, error } = await state.supabaseClient.storage.from(bucket).list('', {
-          limit: 500,
-          sortBy: { column: 'name', order: 'asc' }
-        });
-
-        if (error) {
-          if (!silent && statusEl) {
-            statusEl.innerHTML = `<span class="text-terracotta-bright font-bold">Bucket "${bucket}" não encontrado ou sem permissão.</span> Clique em <strong>Ver SQL do Bucket</strong> acima e execute no SQL Editor do Supabase.`;
-          }
-          return;
-        }
+        if (error || !Array.isArray(files) || files.length === 0) return;
 
         const nextCloudMap = {};
-        (files || []).forEach((f) => {
+        files.forEach((f) => {
           if (!f.name || f.name.startsWith('.')) return;
-          // Suporta tanto chave direta (fem-babylook-taparia__branco__0.jpg) quanto nome original (BABY-LOOK-BRANCA-FRENTE.jpg)
-          const directMatch = f.name.match(/^(fem-[a-z-]+)__([a-z-]+)__([012])\./i);
+          const directMatch = f.name.match(/^(fem-[a-z-]+|masc-[a-z-]+)__([a-z-]+)__([012])\./i);
           let slotKey = null;
           if (directMatch) {
             slotKey = `${directMatch[1]}::${directMatch[2]}::${directMatch[3]}`;
@@ -1059,130 +829,29 @@ for update using (bucket_id = 'taparia-4k');</pre>
           }
 
           if (slotKey) {
-            const { data: pub } = state.supabaseClient.storage.from(bucket).getPublicUrl(f.name);
+            const { data: pub } = state.supabaseClient.storage
+              .from(SUPABASE_CONFIG.bucket)
+              .getPublicUrl(f.name);
             if (pub && pub.publicUrl) {
-              nextCloudMap[slotKey] = `${pub.publicUrl}?v=${encodeURIComponent(f.updated_at || '1')}`;
+              nextCloudMap[slotKey] = pub.publicUrl;
             }
           }
         });
 
-        state.cloudPhotoMap = nextCloudMap;
-        const count = Object.keys(nextCloudMap).length;
-        updateHdCounterBadge();
-        renderCatalog();
-        if (state.tabProductId) renderProductTab();
-
-        if (statusEl) {
-          statusEl.innerHTML = count > 0
-            ? `<strong class="text-emerald-400">${count} fotos 4K carregadas direto do Supabase!</strong> Suas imagens já ficam salvas permanentemente na nuvem.`
-            : `Conectado ao bucket <strong class="text-cotton">${bucket}</strong>. Agora clique em <strong>Enviar Pasta Inteira</strong> abaixo para salvar suas fotos 4K na nuvem.`;
+        if (Object.keys(nextCloudMap).length > 0) {
+          state.cloudPhotoMap = nextCloudMap;
+          renderCatalog();
+          if (state.tabProductId) renderProductTab();
+          updateCartUI();
         }
-        if (!silent && count > 0) {
-          showToast(`${count} fotos 4K sincronizadas do Supabase!`);
-        }
-      } catch (err) {
-        if (!silent) showToast('Erro ao listar arquivos do Supabase.');
-      }
-    }
-    async function handleLocalFolderFiles(fileList) {
-      if (!fileList || fileList.length === 0) return;
-
-      const validItems = [];
-      Array.from(fileList).forEach((file) => {
-        if (!file.type.startsWith('image/')) return;
-        const slot = detectFileSlot(file.name);
-        if (!slot) return;
-        validItems.push({ file, slot });
-      });
-
-      const statusEl = document.getElementById('folder-upload-status');
-      if (validItems.length === 0) {
-        if (statusEl) {
-          statusEl.innerHTML = `<span class="text-terracotta-bright">Nenhuma imagem correspondeu aos nomes esperados.</span> Verifique se os arquivos contêm BABY-LOOK, RASGUARD ou MOLETOM + a cor no nome.`;
-        }
-        return;
-      }
-
-      // Exibe imediatamente na tela via memória local enquanto envia ao Supabase
-      validItems.forEach(({ file, slot }) => {
-        const key = `${slot.productId}::${slot.colorKey}::${slot.viewIndex}`;
-        if (state.localPhotoMap[key]) URL.revokeObjectURL(state.localPhotoMap[key]);
-        state.localPhotoMap[key] = URL.createObjectURL(file);
-      });
-
-      updateHdCounterBadge();
-      renderCatalog();
-      if (state.tabProductId) renderProductTab();
-
-      // Se o Supabase estiver conectado, faz o upload permanente para o Storage
-      if (state.supabaseClient) {
-        const bucket = state.supabaseConfig.bucket;
-        const progWrap = document.getElementById('sb-progress-wrap');
-        const progBar = document.getElementById('sb-progress-bar');
-        const progLabel = document.getElementById('sb-progress-label');
-        const progPct = document.getElementById('sb-progress-pct');
-
-        progWrap?.classList.remove('hidden');
-        let uploaded = 0;
-        let failed = 0;
-
-        for (let i = 0; i < validItems.length; i++) {
-          const { file, slot } = validItems[i];
-          const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-          const storagePath = `${slot.productId}__${slot.colorKey}__${slot.viewIndex}.${ext}`;
-
-          if (progLabel) progLabel.textContent = `Salvando no Supabase (${i + 1}/${validItems.length}): ${file.name}`;
-          const pct = Math.round(((i + 1) / validItems.length) * 100);
-          if (progBar) progBar.style.width = `${pct}%`;
-          if (progPct) progPct.textContent = `${pct}%`;
-
-          const { error } = await state.supabaseClient.storage
-            .from(bucket)
-            .upload(storagePath, file, { upsert: true, contentType: file.type });
-
-          if (error) {
-            failed += 1;
-          } else {
-            uploaded += 1;
-            const { data: pub } = state.supabaseClient.storage.from(bucket).getPublicUrl(storagePath);
-            if (pub && pub.publicUrl) {
-              const slotKey = `${slot.productId}::${slot.colorKey}::${slot.viewIndex}`;
-              state.cloudPhotoMap[slotKey] = `${pub.publicUrl}?t=${Date.now()}`;
-            }
-          }
-        }
-
-        progWrap?.classList.add('hidden');
-        updateHdCounterBadge();
-        renderCatalog();
-        if (state.tabProductId) renderProductTab();
-
-        if (failed > 0 && uploaded === 0) {
-          if (statusEl) {
-            statusEl.innerHTML = `<span class="text-terracotta-bright font-bold">Falha ao gravar no bucket "${bucket}".</span> Abra <strong>Ver SQL do Bucket</strong> e execute o comando no SQL Editor do Supabase.`;
-          }
-          showToast('Verifique as permissões do bucket no Supabase.');
-        } else {
-          if (statusEl) {
-            statusEl.innerHTML = `<strong class="text-emerald-400">${uploaded} fotos 4K salvas permanentemente no Supabase!</strong> Mesmo fechando o navegador, elas carregarão sozinhas.`;
-          }
-          closeFolderUploadModal();
-          showToast(`${uploaded} fotos 4K salvas na nuvem do Supabase!`);
-        }
-      } else {
-        if (statusEl) {
-          statusEl.innerHTML = `<strong class="text-terracotta-bright">${validItems.length} fotos carregadas nesta sessão.</strong> Conecte seu Supabase acima para salvá-las permanentemente na nuvem.`;
-        }
-        showToast(`${validItems.length} fotos carregadas! Conecte o Supabase para salvar na nuvem.`);
+      } catch (e) {
+        // Falha silenciosa: mantém os links diretos do catálogo
       }
     }
 
     function getImmediatePhotoSrc(product, viewIndex, colorKey) {
       const effectiveColor = colorKey || product.baseColorKey;
       const slotKey = `${product.id}::${effectiveColor}::${viewIndex}`;
-      if (state.localPhotoMap[slotKey]) {
-        return state.localPhotoMap[slotKey];
-      }
       if (state.cloudPhotoMap[slotKey]) {
         return state.cloudPhotoMap[slotKey];
       }
@@ -1724,7 +1393,7 @@ for update using (bucket_id = 'taparia-4k');</pre>
       renderBenefitsStrip();
       renderCatalog();
       updateCartUI();
-      initSupabaseFromSavedConfig(true);
+      initSupabaseSilently();
     };
   </script>
 </body>
