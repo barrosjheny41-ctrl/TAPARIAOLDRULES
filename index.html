@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="referrer" content="no-referrer" />
   <title>TAPARIA® — Jiu-Jitsu Brasileiro • Old School Old Rules</title>
 
   <!-- Google Fonts: Inter, Space Grotesk & Cinzel -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://wsrv.nl" />
+  <link rel="preconnect" href="https://i.postimg.cc" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Supabase JS SDK v2 -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -229,7 +228,7 @@
           id="search-input"
           type="text"
           oninput="handleSearch(this.value)"
-          placeholder="Buscar por modelo ou cor (ex: Baby Look, Rashguard, Moletom, Camiseta, Branco, Preto, Azul Royal, Terracota)..."
+          placeholder="Buscar por modelo ou cor (ex: Baby Look, Camiseta, Rashguard, Moletom, Branco, Preto, Azul Royal, Terracota)..."
           class="w-full bg-transparent text-sm text-cotton placeholder-cotton/45 focus:outline-none"
         />
         <button onclick="clearSearch()" class="text-xs font-display uppercase tracking-widest text-cotton/60 hover:text-terracotta">Limpar</button>
@@ -371,7 +370,7 @@
             </div>
 
             <div id="pt-stage" onclick="toggleStageZoom()" class="w-full h-full transition-transform duration-300 cursor-zoom-in">
-              <img id="pt-main-photo" src="" alt="" loading="eager" decoding="sync" referrerpolicy="no-referrer" class="w-full h-full object-cover object-top" style="image-rendering: high-quality;" />
+              <img id="pt-main-photo" src="" alt="" class="w-full h-full object-cover object-top" style="image-rendering: high-quality;" />
             </div>
           </div>
 
@@ -519,12 +518,16 @@
     }
 
     function getProductAvailableColors(product) {
-      if (!product.colorViews) return ALL_COLORS;
-      return ALL_COLORS.filter((c) => Boolean(product.colorViews[c.key]));
+      if (product.colorViews) {
+        const keys = Object.keys(product.colorViews);
+        const list = ALL_COLORS.filter((c) => keys.includes(c.key));
+        if (list.length > 0) return list;
+      }
+      return ALL_COLORS;
     }
 
     /* =========================================================================
-       2. CATÁLOGO OFICIAL TAPARIA® — SEÇÃO FEMININA (81 FOTOS) & MASCULINA (24 FOTOS)
+       2. CATÁLOGO OFICIAL TAPARIA® — SEÇÃO FEMININA (81 FOTOS) & MASCULINA (51 FOTOS)
        ========================================================================= */
     const PRODUCTS = [
       // 1. BABY LOOK FEMININA (27 fotos reais nas 9 cores)
@@ -717,10 +720,10 @@
       {
         id: 'masc-camiseta-taparia',
         section: 'masculina',
-        cutLabel: 'Heavyweight • Algodão Penteado',
+        cutLabel: 'Camiseta Heavy • Algodão 240g',
         baseTitle: 'Camiseta Heavyweight Masculina Taparia',
         baseColorKey: 'preto',
-        description: 'Camiseta masculina heavyweight em algodão penteado encorpado, gola canelada reforçada, triângulo minimalista no peito esquerdo e assinatura completa TAPARIA® nas costas.',
+        description: 'Camiseta masculina estruturada em algodão penteado de alta gramatura com gola canelada reforçada, triângulo minimalista no peito esquerdo e estampa completa TAPARIA® nas costas.',
         views: [
           { label: 'Frente', url: 'https://i.postimg.cc/Dzg65gyx/CAMISETA-MASC-PRETA-FRENTE.jpg' },
           { label: 'Costas', url: 'https://i.postimg.cc/wBV2FVT0/CAMISETA-MASC-PRETA-COSTAS.jpg' },
@@ -768,11 +771,73 @@
             { label: 'Macro',  url: 'https://i.postimg.cc/R09Gc89t/CAMISETA-MASC-VERDE-MILITAR-MACRO-TECIDO.jpg' }
           ]
         }
+      },
+
+      // 5. RASHGUARD PERFORMANCE MASCULINA (27 fotos reais nas 9 cores)
+      {
+        id: 'masc-rashguard-taparia',
+        section: 'masculina',
+        cutLabel: 'Rashguard • Compressão No-Gi',
+        baseTitle: 'Rashguard Performance Masculina Taparia',
+        baseColorKey: 'preto',
+        description: 'Rashguard masculina manga longa de alta compressão com costuras reforçadas anti-atrito, elasticidade em 4 direções, triângulo minimalista no peito esquerdo e estampa completa TAPARIA® nas costas.',
+        views: [
+          { label: 'Frente', url: 'https://i.postimg.cc/qRqF3Yxd/RASGUARD-MASC-PRETA-FRENTE.jpg' },
+          { label: 'Costas', url: 'https://i.postimg.cc/mDknHqyf/RASGUARD-MASC-PRETA-COSTAS.jpg' },
+          { label: 'Macro',  url: 'https://i.postimg.cc/MTHLQ4mk/RASGUARD-MASC-PRETA-MACRO-TECIDO.jpg' }
+        ],
+        colorViews: {
+          'branco': [
+            { label: 'Frente', url: 'https://i.postimg.cc/MTLFbD98/RASHGUARD-MASC-BRANCA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/vBKNLz0w/RESHGUARD-MASC-BRANCA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/KzWHrN0S/RASHGUARD-MASC-BRANCA-MACRO-TECIDO.jpg' }
+          ],
+          'azul-royal': [
+            { label: 'Frente', url: 'https://i.postimg.cc/4d0Sb5WC/RASGUARD-MASC-AZUL-ROYAL-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/mDn5Nw8v/RASGUARD-MASC-AZUL-ROYAL-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/tTcMt528/RASGUARD-MASC-AZUL-ROYAL-MACRO-TECIDO.jpg' }
+          ],
+          'roxo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/Px7Rz427/RASGUARD-MASC-ROXA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/vBKNLz3N/RASGUARD-MASC-ROXA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/bJ5BHT3V/RASGUARD-MASC-ROXA-MACRO-TECIDO.jpg' }
+          ],
+          'marrom': [
+            { label: 'Frente', url: 'https://i.postimg.cc/fLyP9Fjp/RASGUARD-MASC-MARROM-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/pTrSF7YS/RASGUARD-MASC-MARROM-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/pTrSF7Y6/RASGUARD-MASC-MARROM-MACRO-TECID0.jpg' }
+          ],
+          'preto': [
+            { label: 'Frente', url: 'https://i.postimg.cc/qRqF3Yxd/RASGUARD-MASC-PRETA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/mDknHqyf/RASGUARD-MASC-PRETA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/MTHLQ4mk/RASGUARD-MASC-PRETA-MACRO-TECIDO.jpg' }
+          ],
+          'bege': [
+            { label: 'Frente', url: 'https://i.postimg.cc/63qPvSLb/RASHGUARD-MASC-BEGE-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/50yrCGq7/RASHGUARD-MASC-BEGE-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/KzjWMVr0/RASHGUARD-MASC-BEGE-MACRO-TECIDO.jpg' }
+          ],
+          'indigo': [
+            { label: 'Frente', url: 'https://i.postimg.cc/sXxLh89m/RASHGUARD-MASC-INDIGO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/rmsHrbCJ/RASHGUARD-MASC-INDIGO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/k4GHbZFy/RASHGUARD-MASC-INDIGO-MACRO-TECIDO.jpg' }
+          ],
+          'terracota': [
+            { label: 'Frente', url: 'https://i.postimg.cc/B6bzKycx/RASHGUARD-MASC-TERRACOTA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/gJj7Z5qR/RASHGUARD-MASC-TERRACOTA-COSTA.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/HxnNyK4X/RASHGUARD-MASC-TERRACOTA-MACRO-TECIDO.jpg' }
+          ],
+          'verde-militar': [
+            { label: 'Frente', url: 'https://i.postimg.cc/5tnGj1v3/RASHGUARD-MASC-VERDE-MILITAR-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/85cY63Br/RASHGUARD-MASC-VERDE-MILITAR-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/MGd4XxR0/RASHGUARD-MASC-VERDE-MILITAR-MACRO-TECIDO.jpg' }
+          ]
+        }
       }
     ];
 
     /* =========================================================================
-       3. BENEFÍCIOS & RESOLUÇÃO DE FOTOS
+       3. BENEFÍCIOS & OTIMIZAÇÃO INSTANTÂNEA DE IMAGEM (CDN WEBP + FALLBACK)
        ========================================================================= */
     const BENEFITS_SLIDES = [
       { title: 'ENTREGAMOS NO BRASIL INTEIRO', subtitle: 'Envio rápido e seguro para todo o país', spritePos: '2% 50%' },
@@ -808,26 +873,34 @@
       return product.views;
     }
 
-    /* =========================================================================
-       4. CONEXÃO INTERNA SUPABASE (SILENCIOSA) & ESTADO DA LOJA
-       ========================================================================= */
-    const SUPABASE_CONFIG = {
-      url: 'https://bscglnwsucbgjzvnfgsg.supabase.co',
-      key: 'sb_publishable_bHasiqqpBTSxWj6IgzPWpA_F8Mr8GPY',
-      bucket: 'taparia-4k'
-    };
+    function getRawPhotoSrc(product, viewIndex, colorKey) {
+      const effectiveColor = colorKey || product.baseColorKey;
+      const viewsList = getProductViewsForColor(product, effectiveColor);
+      const view = viewsList[viewIndex] || viewsList[0];
+      return view.url;
+    }
 
+    // Converte fotos gigantes (3-6MB) em WebP leve (60-110KB) para troca instantânea, mantendo fallback original
+    function getFastPhotoSrc(rawUrl, width = 760) {
+      if (!rawUrl) return '';
+      if (state.failedCdnUrls.has(rawUrl)) return rawUrl;
+      const clean = rawUrl.replace(/^https?:\/\//i, '');
+      return `https://wsrv.nl/?url=${encodeURIComponent(clean)}&w=${width}&q=84&output=webp`;
+    }
+
+    /* =========================================================================
+       4. ESTADO DA LOJA & PRÉ-CARREGAMENTO ULTRARRÁPIDO EM SEGUNDO PLANO
+       ========================================================================= */
     const state = {
       search: '',
       onlyFavorites: false,
       favorites: [],
       cart: [],
       cardState: {},
-      cloudPhotoMap: {},
       preloadedUrls: new Set(),
-      preloadingInFlight: new Map(),
-      userInteractionPriorityUntil: 0,
-      supabaseClient: null,
+      failedCdnUrls: new Set(),
+      preloadQueue: [],
+      isPreloading: false,
       tabProductId: null,
       tabColorKey: 'branco',
       tabViewIndex: 0,
@@ -835,165 +908,104 @@
       tabZoomed: false
     };
 
-    function preloadSingleImage(url) {
-      if (!url || state.preloadedUrls.has(url)) return Promise.resolve();
-      if (state.preloadingInFlight.has(url)) return state.preloadingInFlight.get(url);
-
-      const promise = new Promise((resolve) => {
-        const img = new Image();
-        img.referrerPolicy = 'no-referrer';
-        img.decoding = 'async';
-        img.onload = () => {
-          state.preloadedUrls.add(url);
-          state.preloadingInFlight.delete(url);
-          resolve();
-        };
-        img.onerror = () => {
-          state.preloadingInFlight.delete(url);
-          resolve();
-        };
-        img.src = url;
-      });
-
-      state.preloadingInFlight.set(url, promise);
-      return promise;
+    function enqueuePreload(url, highPriority = false) {
+      if (!url || state.preloadedUrls.has(url)) return;
+      if (highPriority) {
+        state.preloadQueue = state.preloadQueue.filter((u) => u !== url);
+        state.preloadQueue.unshift(url);
+      } else if (!state.preloadQueue.includes(url)) {
+        state.preloadQueue.push(url);
+      }
+      pumpPreloadQueue();
     }
 
-    async function preloadAllColorVariants() {
-      const frontUrls = [];
-      const secondaryUrls = [];
+    function pumpPreloadQueue() {
+      if (state.isPreloading || state.preloadQueue.length === 0) return;
+      state.isPreloading = true;
 
+      const batch = state.preloadQueue.splice(0, 8);
+      Promise.all(
+        batch.map(
+          (url) =>
+            new Promise((resolve) => {
+              if (state.preloadedUrls.has(url)) return resolve();
+              const img = new Image();
+              img.onload = () => {
+                state.preloadedUrls.add(url);
+                resolve();
+              };
+              img.onerror = () => resolve();
+              img.src = url;
+            })
+        )
+      ).finally(() => {
+        state.isPreloading = false;
+        if (state.preloadQueue.length > 0) {
+          pumpPreloadQueue();
+        }
+      });
+    }
+
+    function preloadAllFrontsAndActiveAngles() {
+      // 1º: 3 ângulos das cores iniciais visíveis
       PRODUCTS.forEach((product) => {
-        const colors = getProductAvailableColors(product);
-        colors.forEach((color) => {
-          const front = getImmediatePhotoSrc(product, 0, color.key);
-          const back = getImmediatePhotoSrc(product, 1, color.key);
-          const macro = getImmediatePhotoSrc(product, 2, color.key);
-          if (front) frontUrls.push(front);
-          if (back) secondaryUrls.push(back);
-          if (macro) secondaryUrls.push(macro);
+        const cs = getCardState(product);
+        [0, 1, 2].forEach((idx) => {
+          const raw = getRawPhotoSrc(product, idx, cs.colorKey);
+          enqueuePreload(getFastPhotoSrc(raw, 760), true);
         });
       });
 
-      const waitIfUserClicked = async () => {
-        while (Date.now() < state.userInteractionPriorityUntil) {
-          await new Promise((r) => setTimeout(r, 150));
-        }
-      };
+      // 2º: Todas as FRENTES de todas as cores (~65KB cada -> baixa todas as 44 em menos de 1.5s)
+      PRODUCTS.forEach((product) => {
+        getProductAvailableColors(product).forEach((color) => {
+          const raw = getRawPhotoSrc(product, 0, color.key);
+          enqueuePreload(getFastPhotoSrc(raw, 760), false);
+        });
+      });
 
-      const batchSize = 3;
-      for (let i = 0; i < frontUrls.length; i += batchSize) {
-        await waitIfUserClicked();
-        await Promise.all(frontUrls.slice(i, i + batchSize).map(preloadSingleImage));
-      }
+      // 3º: Todas as COSTAS e MACROS de todas as cores
+      PRODUCTS.forEach((product) => {
+        getProductAvailableColors(product).forEach((color) => {
+          enqueuePreload(getFastPhotoSrc(getRawPhotoSrc(product, 1, color.key), 760), false);
+          enqueuePreload(getFastPhotoSrc(getRawPhotoSrc(product, 2, color.key), 760), false);
+        });
+      });
+    }
 
-      for (let i = 0; i < secondaryUrls.length; i += 2) {
-        await waitIfUserClicked();
-        await Promise.all(secondaryUrls.slice(i, i + 2).map(preloadSingleImage));
-      }
+    function prioritizeProductColor(productId, colorKey, width = 760) {
+      const product = PRODUCTS.find((item) => item.id === productId);
+      if (!product) return;
+      [2, 1, 0].forEach((idx) => {
+        const raw = getRawPhotoSrc(product, idx, colorKey);
+        enqueuePreload(getFastPhotoSrc(raw, width), true);
+      });
     }
 
     function preloadProductAllColors(productId) {
       const product = PRODUCTS.find((item) => item.id === productId);
       if (!product) return;
       getProductAvailableColors(product).forEach((color) => {
-        [0, 1, 2].forEach((viewIdx) => {
-          preloadSingleImage(getImmediatePhotoSrc(product, viewIdx, color.key));
+        [0, 1, 2].forEach((idx) => {
+          const raw = getRawPhotoSrc(product, idx, color.key);
+          enqueuePreload(getFastPhotoSrc(raw, 1300), true);
         });
       });
     }
 
-    function detectFileSlot(fileName) {
-      const upper = String(fileName || '')
-        .toUpperCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-
-      let productId = null;
-      if (upper.includes('BABY')) {
-        productId = 'fem-babylook-taparia';
-      } else if (upper.includes('RASGUARD') || upper.includes('RASHGUARD')) {
-        productId = 'fem-rashguard-taparia';
-      } else if (upper.includes('MOLETOM') || upper.includes('MOLETON')) {
-        productId = 'fem-moletom-taparia';
-      } else if (upper.includes('CAMISETA') || upper.includes('CAMISTA')) {
-        productId = 'masc-camiseta-taparia';
-      }
-      if (!productId) return null;
-
-      let colorKey = null;
-      if (upper.includes('BRANC')) colorKey = 'branco';
-      else if (upper.includes('AZUL')) colorKey = 'azul-royal';
-      else if (upper.includes('ROX')) colorKey = 'roxo';
-      else if (upper.includes('MARROM')) colorKey = 'marrom';
-      else if (upper.includes('PRET')) colorKey = 'preto';
-      else if (upper.includes('BEGE')) colorKey = 'bege';
-      else if (upper.includes('INDIGO')) colorKey = 'indigo';
-      else if (upper.includes('TERRACOTA')) colorKey = 'terracota';
-      else if (upper.includes('VERDE') || upper.includes('MILITAR')) colorKey = 'verde-militar';
-      if (!colorKey) return null;
-
-      let viewIndex = 0;
-      if (upper.includes('COSTAS')) viewIndex = 1;
-      else if (upper.includes('MACRO') || upper.includes('MACRI')) viewIndex = 2;
-      else if (upper.includes('FRENTE')) viewIndex = 0;
-
-      return { productId, colorKey, viewIndex };
-    }
-
-    async function initSupabaseSilently() {
-      if (!window.supabase) return;
-      try {
-        state.supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.key);
-        const { data: files, error } = await state.supabaseClient.storage
-          .from(SUPABASE_CONFIG.bucket)
-          .list('', { limit: 500, sortBy: { column: 'name', order: 'asc' } });
-
-        if (error || !Array.isArray(files) || files.length === 0) return;
-
-        const nextCloudMap = {};
-        files.forEach((f) => {
-          if (!f.name || f.name.startsWith('.')) return;
-          const directMatch = f.name.match(/^(fem-[a-z-]+|masc-[a-z-]+)__([a-z-]+)__([012])\./i);
-          let slotKey = null;
-          if (directMatch) {
-            slotKey = `${directMatch[1]}::${directMatch[2]}::${directMatch[3]}`;
-          } else {
-            const slot = detectFileSlot(f.name);
-            if (slot) slotKey = `${slot.productId}::${slot.colorKey}::${slot.viewIndex}`;
-          }
-
-          if (slotKey) {
-            const { data: pub } = state.supabaseClient.storage
-              .from(SUPABASE_CONFIG.bucket)
-              .getPublicUrl(f.name);
-            if (pub && pub.publicUrl) {
-              nextCloudMap[slotKey] = pub.publicUrl;
-            }
-          }
-        });
-
-        if (Object.keys(nextCloudMap).length > 0) {
-          state.cloudPhotoMap = nextCloudMap;
-          renderCatalog();
-          if (state.tabProductId) renderProductTab();
-          updateCartUI();
-          preloadAllColorVariants();
+    function applySmartSrc(imgEl, rawUrl, width, altText) {
+      if (!imgEl || !rawUrl) return;
+      if (altText) imgEl.alt = altText;
+      const fastUrl = getFastPhotoSrc(rawUrl, width);
+      imgEl.onerror = function () {
+        state.failedCdnUrls.add(rawUrl);
+        if (imgEl.src !== rawUrl) {
+          imgEl.src = rawUrl;
         }
-      } catch (e) {
-        // Falha silenciosa: mantém os links diretos do catálogo
+      };
+      if (imgEl.src !== fastUrl) {
+        imgEl.src = fastUrl;
       }
-    }
-
-    function getImmediatePhotoSrc(product, viewIndex, colorKey) {
-      const effectiveColor = colorKey || product.baseColorKey;
-      const slotKey = `${product.id}::${effectiveColor}::${viewIndex}`;
-      if (state.cloudPhotoMap[slotKey]) {
-        return state.cloudPhotoMap[slotKey];
-      }
-      const viewsList = getProductViewsForColor(product, effectiveColor);
-      const view = viewsList[viewIndex] || viewsList[0];
-      return view.url;
     }
 
     function getCardState(product) {
@@ -1023,26 +1035,26 @@
       const cs = getCardState(p);
       const sw = getColorByKey(cs.colorKey);
       const viewsList = getProductViewsForColor(p, cs.colorKey);
-      const availableColors = getProductAvailableColors(p);
       const view = viewsList[cs.viewIndex] || viewsList[0];
-      const immediateSrc = getImmediatePhotoSrc(p, cs.viewIndex, cs.colorKey);
+      const rawSrc = getRawPhotoSrc(p, cs.viewIndex, cs.colorKey);
+      const fastSrc = getFastPhotoSrc(rawSrc, 760);
       const isFav = state.favorites.includes(p.id);
+      const availableColors = getProductAvailableColors(p);
 
       return `
         <article
           id="card-${p.id}"
+          onmouseenter="prioritizeProductColor('${p.id}', getCardState(PRODUCTS.find(x => x.id === '${p.id}')).colorKey, 760)"
           onclick="openProductTab('${p.id}', getCardState(PRODUCTS.find(x => x.id === '${p.id}')).colorKey, getCardState(PRODUCTS.find(x => x.id === '${p.id}')).viewIndex)"
           class="product-card group cursor-pointer flex flex-col bg-white rounded-2xl border border-void/10 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
         >
           <div class="relative overflow-hidden aspect-[4/5] w-full bg-[#EAE3D7]">
             <img
               id="card-img-${p.id}"
-              src="${immediateSrc}"
+              src="${fastSrc}"
+              onerror="state.failedCdnUrls.add('${rawSrc}'); this.onerror=null; this.src='${rawSrc}';"
               alt="${p.baseTitle} — ${sw.label}"
-              loading="eager"
-              decoding="async"
-              referrerpolicy="no-referrer"
-              class="w-full h-full object-cover object-top product-photo transition-opacity duration-150"
+              class="w-full h-full object-cover object-top product-photo"
             />
 
             <!-- Badge da Cor Oficial -->
@@ -1096,6 +1108,7 @@
                     const active = cs.colorKey === c.key;
                     return `
                       <button
+                        onmouseenter="prioritizeProductColor('${p.id}', '${c.key}', 760)"
                         onclick="setCardColor('${p.id}', '${c.key}')"
                         data-color-key="${c.key}"
                         title="${c.label}"
@@ -1130,9 +1143,9 @@
       const cs = getCardState(p);
       const sw = getColorByKey(cs.colorKey);
       const viewsList = getProductViewsForColor(p, cs.colorKey);
-      const availableColors = getProductAvailableColors(p);
       const view = viewsList[cs.viewIndex] || viewsList[0];
-      const nextSrc = getImmediatePhotoSrc(p, cs.viewIndex, cs.colorKey);
+      const rawSrc = getRawPhotoSrc(p, cs.viewIndex, cs.colorKey);
+      const availableColors = getProductAvailableColors(p);
 
       const badge = document.getElementById(`card-badge-${p.id}`);
       const title = document.getElementById(`card-title-${p.id}`);
@@ -1155,56 +1168,32 @@
       const anglesWrap = document.getElementById(`card-angles-${p.id}`);
       if (anglesWrap) {
         anglesWrap.querySelectorAll('button[data-angle-idx]').forEach((btn) => {
-          const idx = Number(btn.getAttribute('data-angle-idx'));
-          const isActive = idx === cs.viewIndex;
+          const isActive = Number(btn.getAttribute('data-angle-idx')) === cs.viewIndex;
           btn.className = `px-2.5 py-1 rounded-full text-[10px] font-display font-semibold uppercase tracking-wider transition-colors ${isActive ? 'bg-terracotta text-white' : 'text-cotton/80 hover:text-white'}`;
         });
       }
 
       const imgEl = document.getElementById(`card-img-${p.id}`);
-      if (imgEl && imgEl.src !== nextSrc) {
-        imgEl.alt = `${p.baseTitle} — ${sw.label}`;
-        if (state.preloadedUrls.has(nextSrc)) {
-          imgEl.style.opacity = '1';
-          imgEl.src = nextSrc;
-        } else {
-          imgEl.style.opacity = '0.78';
-          const reqColor = cs.colorKey;
-          const reqAngle = cs.viewIndex;
-          const loader = new Image();
-          loader.referrerPolicy = 'no-referrer';
-          loader.decoding = 'async';
-          loader.onload = () => {
-            state.preloadedUrls.add(nextSrc);
-            if (cs.colorKey === reqColor && cs.viewIndex === reqAngle) {
-              imgEl.src = nextSrc;
-              imgEl.style.opacity = '1';
-            }
-          };
-          loader.onerror = () => {
-            imgEl.src = nextSrc;
-            imgEl.style.opacity = '1';
-          };
-          loader.src = nextSrc;
-        }
+      if (imgEl) {
+        applySmartSrc(imgEl, rawSrc, 760, `${p.baseTitle} — ${sw.label}`);
       }
     }
 
     function setCardColor(productId, colorKey) {
       const p = PRODUCTS.find((item) => item.id === productId);
       if (!p) return;
-      state.userInteractionPriorityUntil = Date.now() + 900;
       const cs = getCardState(p);
       cs.colorKey = colorKey;
+      prioritizeProductColor(productId, colorKey, 760);
       updateCardDOMOnly(productId);
     }
 
     function setCardAngle(productId, viewIndex) {
       const p = PRODUCTS.find((item) => item.id === productId);
       if (!p) return;
-      state.userInteractionPriorityUntil = Date.now() + 900;
       const cs = getCardState(p);
       cs.viewIndex = viewIndex;
+      prioritizeProductColor(productId, cs.colorKey, 760);
       updateCardDOMOnly(productId);
     }
 
@@ -1219,12 +1208,12 @@
       const filtered = PRODUCTS.filter((p) => {
         if (state.onlyFavorites && !state.favorites.includes(p.id)) return false;
         if (query) {
-          const available = getProductAvailableColors(p);
-          const matchingColors = available.filter((c) => c.label.toLowerCase().includes(query));
+          const avail = getProductAvailableColors(p);
+          const matchingColors = avail.filter((c) => c.label.toLowerCase().includes(query));
           if (matchingColors.length > 0) {
             getCardState(p).colorKey = matchingColors[0].key;
           }
-          const haystack = `${p.baseTitle} ${p.cutLabel} ${p.section} ${available.map((c) => c.label).join(' ')}`.toLowerCase();
+          const haystack = `${p.baseTitle} ${p.cutLabel} ${p.section} ${avail.map((c) => c.label).join(' ')}`.toLowerCase();
           if (!haystack.includes(query)) return false;
         }
         return true;
@@ -1248,7 +1237,9 @@
 
       gridMasc.innerHTML = mascItems.length
         ? mascItems.map(renderProductCard).join('')
-        : `<div class="col-span-full py-10 text-center bg-white/70 rounded-2xl border border-void/10 text-sm text-void/70">Nenhuma peça masculina encontrada para este filtro.</div>`;
+        : `<div class="col-span-full py-12 text-center bg-white/70 rounded-2xl border border-dashed border-void/20 px-6">
+            <p class="font-display font-bold text-base text-void">Nenhuma peça masculina encontrada para este filtro.</p>
+          </div>`;
     }
 
     /* =========================================================================
@@ -1297,6 +1288,7 @@
       if (state.tabProductId) {
         const p = PRODUCTS.find((item) => item.id === state.tabProductId);
         if (p) getCardState(p).colorKey = colorKey;
+        prioritizeProductColor(state.tabProductId, colorKey, 1300);
       }
       renderProductTab();
     }
@@ -1306,6 +1298,7 @@
       if (state.tabProductId) {
         const p = PRODUCTS.find((item) => item.id === state.tabProductId);
         if (p) getCardState(p).viewIndex = viewIndex;
+        prioritizeProductColor(state.tabProductId, state.tabColorKey, 1300);
       }
       renderProductTab();
     }
@@ -1323,10 +1316,16 @@
       state.tabZoomed = !state.tabZoomed;
       const stage = document.getElementById('pt-stage');
       const btn = document.getElementById('pt-zoom-btn');
+      const mainImg = document.getElementById('pt-main-photo');
+      const product = PRODUCTS.find((p) => p.id === state.tabProductId);
       if (!stage || !btn) return;
       if (state.tabZoomed) {
         stage.classList.add('stage-zoomed');
         btn.textContent = 'Zoom −';
+        // Carrega arquivo original em resolução máxima quando o zoom é ativado
+        if (mainImg && product) {
+          mainImg.src = getRawPhotoSrc(product, state.tabViewIndex, state.tabColorKey);
+        }
       } else {
         stage.classList.remove('stage-zoomed');
         btn.textContent = 'Zoom +';
@@ -1367,8 +1366,8 @@
       const requestedView = state.tabViewIndex;
       const sw = getColorByKey(requestedColor);
       const viewsList = getProductViewsForColor(product, requestedColor);
-      const availableColors = getProductAvailableColors(product);
       const currentView = viewsList[requestedView] || viewsList[0];
+      const availableColors = getProductAvailableColors(product);
 
       document.getElementById('pt-breadcrumb-section').textContent = product.section === 'feminina' ? 'Seção Feminina' : 'Seção Masculina';
       document.getElementById('pt-breadcrumb-name').textContent = `${product.baseTitle} (${sw.label})`;
@@ -1379,11 +1378,11 @@
       document.getElementById('pt-color-pill').textContent = `${sw.label} • ${currentView.label}`;
       document.getElementById('pt-selected-color-label').textContent = sw.label;
 
-      // Cardápio Completo das Cores Oficiais da Peça
       document.getElementById('pt-all-colors').innerHTML = availableColors.map((c) => {
         const active = requestedColor === c.key;
         return `
           <button
+            onmouseenter="prioritizeProductColor('${product.id}', '${c.key}', 1300)"
             onclick="selectTabColor('${c.key}')"
             class="flex items-center gap-2 px-3 py-2 rounded-xl border text-left transition-all ${active ? 'border-terracotta bg-terracotta/10 text-void font-bold shadow-sm' : 'border-void/15 bg-white hover:border-void/40 text-void/80'}"
           >
@@ -1393,7 +1392,6 @@
         `;
       }).join('');
 
-      // Tamanhos
       document.getElementById('pt-sizes').innerHTML = SIZES.map((sz) => `
         <button
           onclick="selectTabSize('${sz}')"
@@ -1401,7 +1399,6 @@
         >${sz}</button>
       `).join('');
 
-      // Favorito
       const favBtn = document.getElementById('pt-fav-btn');
       const isFav = state.favorites.includes(product.id);
       favBtn.textContent = isFav ? '♥' : '♡';
@@ -1409,23 +1406,21 @@
         ? 'w-13 h-13 px-4 py-3.5 rounded-full bg-terracotta text-white text-lg flex items-center justify-center transition-colors shadow-md'
         : 'w-13 h-13 px-4 py-3.5 rounded-full border border-void/20 hover:border-terracotta text-void text-lg flex items-center justify-center transition-colors';
 
-      // Miniaturas dos 3 Ângulos Reais (Frente, Costas e Macro Tecido)
       const thumbsContainer = document.getElementById('pt-thumbs');
       if (thumbsContainer) {
         thumbsContainer.innerHTML = viewsList.map((v, idx) => {
           const isCurrent = requestedView === idx;
-          const thumbSrc = getImmediatePhotoSrc(product, idx, requestedColor);
+          const rawThumb = getRawPhotoSrc(product, idx, requestedColor);
+          const fastThumb = getFastPhotoSrc(rawThumb, 360);
           return `
             <button
               onclick="selectTabAngle(${idx})"
               class="group relative rounded-xl overflow-hidden border-2 transition-all aspect-[4/5] bg-[#EAE3D7] ${isCurrent ? 'border-terracotta ring-2 ring-terracotta/30 shadow-md' : 'border-void/15 opacity-80 hover:opacity-100 hover:border-void/40'}"
             >
               <img
-                src="${thumbSrc}"
+                src="${fastThumb}"
+                onerror="state.failedCdnUrls.add('${rawThumb}'); this.onerror=null; this.src='${rawThumb}';"
                 alt="${product.baseTitle} — ${sw.label} (${v.label})"
-                loading="eager"
-                decoding="sync"
-                referrerpolicy="no-referrer"
                 class="w-full h-full object-cover object-top"
               />
               <span class="absolute bottom-1.5 left-1.5 right-1.5 py-1 px-2 rounded-lg text-[10px] font-display font-bold uppercase tracking-wider text-center backdrop-blur-md ${isCurrent ? 'bg-terracotta text-white' : 'bg-void/80 text-cotton'}">
@@ -1436,30 +1431,14 @@
         }).join('');
       }
 
-      // Foto Principal com transição suave sem piscar/sumir enquanto carrega
       const mainImg = document.getElementById('pt-main-photo');
-      const nextSrc = getImmediatePhotoSrc(product, requestedView, requestedColor);
-      mainImg.alt = `${product.baseTitle} — ${sw.label} (${currentView.label})`;
-      if (mainImg.src !== nextSrc) {
-        if (state.preloadedUrls.has(nextSrc)) {
-          mainImg.style.opacity = '1';
-          mainImg.src = nextSrc;
+      const rawMainSrc = getRawPhotoSrc(product, requestedView, requestedColor);
+      if (mainImg) {
+        if (state.tabZoomed) {
+          mainImg.alt = `${product.baseTitle} — ${sw.label} (${currentView.label})`;
+          mainImg.src = rawMainSrc;
         } else {
-          mainImg.style.opacity = '0.72';
-          const loader = new Image();
-          loader.referrerPolicy = 'no-referrer';
-          loader.onload = () => {
-            state.preloadedUrls.add(nextSrc);
-            if (state.tabProductId === product.id && state.tabColorKey === requestedColor && state.tabViewIndex === requestedView) {
-              mainImg.src = nextSrc;
-              mainImg.style.opacity = '1';
-            }
-          };
-          loader.onerror = () => {
-            mainImg.src = nextSrc;
-            mainImg.style.opacity = '1';
-          };
-          loader.src = nextSrc;
+          applySmartSrc(mainImg, rawMainSrc, 1300, `${product.baseTitle} — ${sw.label} (${currentView.label})`);
         }
       }
     }
@@ -1538,7 +1517,7 @@
       const product = PRODUCTS.find((p) => p.id === state.tabProductId);
       if (!product) return;
       const sw = getColorByKey(state.tabColorKey);
-      const photoUrl = getImmediatePhotoSrc(product, 0, state.tabColorKey);
+      const photoUrl = getFastPhotoSrc(getRawPhotoSrc(product, 0, state.tabColorKey), 300);
 
       const existing = state.cart.find(
         (item) => item.id === product.id && item.colorKey === state.tabColorKey && item.size === state.tabSize
@@ -1595,7 +1574,7 @@
       list.innerHTML = state.cart.map((item, idx) => `
         <div class="flex gap-3.5 bg-void-deep/80 border border-cotton/10 rounded-xl p-3">
           <div class="w-16 h-20 rounded-lg overflow-hidden shrink-0 bg-[#EAE3D7]">
-            <img src="${item.photoUrl}" alt="${item.name}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+            <img src="${item.photoUrl}" alt="${item.name}" class="w-full h-full object-cover" />
           </div>
           <div class="flex-1 min-w-0">
             <h4 class="font-display font-bold text-xs text-cotton leading-snug truncate">${item.name}</h4>
@@ -1634,8 +1613,7 @@
       renderBenefitsStrip();
       renderCatalog();
       updateCartUI();
-      preloadAllColorVariants();
-      initSupabaseSilently();
+      preloadAllFrontsAndActiveAngles();
     };
   </script>
 </body>
