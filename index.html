@@ -102,15 +102,6 @@
       animation-play-state: paused;
     }
 
-    .mascot-sprite {
-      background-image: url('https://i.postimg.cc/ZRd7VJDT/Gemini-Generated-Image-1b0hkj1b0hkj1b0h.jpg');
-      background-repeat: no-repeat;
-      background-size: 204% 304%;
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1.25) brightness(1.04);
-      user-select: none;
-    }
-
     .product-photo {
       width: 100%;
       height: 100%;
@@ -901,10 +892,10 @@
        3. BENEFÍCIOS & OTIMIZAÇÃO INSTANTÂNEA DE IMAGEM (CDN WEBP + FALLBACK)
        ========================================================================= */
     const BENEFITS_SLIDES = [
-      { title: 'ENTREGAMOS NO BRASIL INTEIRO', subtitle: 'Envio rápido e seguro para todo o país', spritePos: '2% 50%' },
-      { title: 'CORES OFICIAIS TAPARIA®', subtitle: 'Paleta completa em todas as modelagens', spritePos: '2% 2%' },
-      { title: 'PRIMEIRA TROCA GRÁTIS', subtitle: 'Troca digital expressa sem burocracia', spritePos: '98% 50%' },
-      { title: 'ACABAMENTO PREMIUM', subtitle: 'Costura reforçada & corte estruturado', spritePos: '98% 2%' }
+      { title: 'ENTREGAMOS NO BRASIL INTEIRO', subtitle: 'Envio rápido e seguro para todo o país' },
+      { title: 'CORES OFICIAIS TAPARIA®', subtitle: 'Paleta completa em todas as modelagens' },
+      { title: 'PRIMEIRA TROCA GRÁTIS', subtitle: 'Troca digital expressa sem burocracia' },
+      { title: 'ACABAMENTO PREMIUM', subtitle: 'Costura reforçada & corte estruturado' }
     ];
 
     function renderBenefitsStrip() {
@@ -914,7 +905,7 @@
         <div class="flex items-center gap-12 sm:gap-20 px-6 sm:px-10 shrink-0" ${ariaHidden ? 'aria-hidden="true"' : ''}>
           ${BENEFITS_SLIDES.map((s) => `
             <div class="flex items-center gap-3.5 shrink-0">
-              <div class="w-8 h-8 sm:w-9 sm:h-9 mascot-sprite shrink-0" style="background-position: ${s.spritePos};" role="img" aria-label="Mascote TAPARIA"></div>
+              <span class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
               <div class="text-left">
                 <div class="font-display font-bold text-xs sm:text-sm tracking-[0.12em] uppercase text-void leading-tight">${s.title}</div>
                 <div class="text-[11px] sm:text-xs text-void/70 mt-0.5">${s.subtitle}</div>
