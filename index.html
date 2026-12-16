@@ -420,6 +420,15 @@
             <div id="pt-all-colors" class="grid grid-cols-3 gap-1.5 sm:gap-2"></div>
           </div>
 
+          <!-- Transparência de Preço & Condições -->
+          <div class="p-3.5 rounded-xl bg-[#F4EFE6] border border-void/10 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-display font-bold uppercase tracking-[0.16em] text-void/60">Valor &amp; Frete</div>
+              <div class="font-display font-bold text-sm sm:text-base text-void mt-0.5">Preço sob consulta</div>
+            </div>
+            <span class="text-[11px] text-void/70 text-right max-w-[180px] leading-snug">Valores e frete informados antes da compra.</span>
+          </div>
+
           <!-- Seletor de Tamanho -->
           <div class="pt-4 sm:pt-5 border-t border-void/10">
             <div class="flex items-center justify-between mb-2 sm:mb-2.5">
@@ -488,11 +497,46 @@
     </div>
   </section>
 
-  <!-- 8. RODAPÉ OFICIAL -->
-  <footer class="border-t border-cotton/10 bg-void-deep/90 py-10 px-4 sm:px-8 text-center text-xs text-cotton/60">
-    <div class="font-display font-bold text-lg tracking-[0.26em] text-cotton">TAPARIA®</div>
-    <p class="mt-2">Jiu-Jitsu Brasileiro • Old School Old Rules</p>
-    <p class="mt-4 text-[11px] text-cotton/45">© 2026 TAPARIA®. Todos os direitos reservados.</p>
+  <!-- 8. RODAPÉ OFICIAL & CONFORMIDADE LEGAL (DECRETO 7.962/2013 • CDC • LGPD) -->
+  <footer class="border-t border-cotton/10 bg-void-deep/95 py-12 px-4 sm:px-8 text-xs text-cotton/70">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-cotton/10 text-left">
+      <!-- Coluna 1: Marca -->
+      <div>
+        <div class="font-display font-bold text-lg tracking-[0.26em] text-cotton">TAPARIA®</div>
+        <p class="mt-2 text-cotton/65">Jiu-Jitsu Brasileiro • Old School Old Rules</p>
+        <p class="mt-3 text-[11px] text-cotton/50 leading-relaxed">
+          Vitrine oficial de pré-lançamento. Nenhum dado de cartão ou pagamento é coletado nesta página.
+        </p>
+      </div>
+
+      <!-- Coluna 2: Políticas, Trocas e FAQ -->
+      <div>
+        <h3 class="font-display font-bold text-xs uppercase tracking-[0.18em] text-terracotta">Atendimento &amp; Políticas</h3>
+        <ul class="mt-3 space-y-2 text-xs">
+          <li><button onclick="openLegalModal('trocas')" class="hover:text-terracotta transition-colors text-left">Trocas, Reembolso &amp; Arrependimento (7 dias)</button></li>
+          <li><button onclick="openLegalModal('faq')" class="hover:text-terracotta transition-colors text-left">Perguntas Frequentes (FAQ)</button></li>
+          <li><button onclick="openLegalModal('privacidade')" class="hover:text-terracotta transition-colors text-left">Política de Privacidade (LGPD)</button></li>
+          <li><button onclick="openLegalModal('cookies')" class="hover:text-terracotta transition-colors text-left">Política de Cookies &amp; Termos de Uso</button></li>
+          <li><button onclick="openCookiePreferences()" class="text-terracotta-bright hover:underline transition-colors text-left">Preferências de Cookies</button></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 3: Identificação da Empresa (Decreto 7.962/2013) -->
+      <div>
+        <h3 class="font-display font-bold text-xs uppercase tracking-[0.18em] text-terracotta">Identificação da Loja</h3>
+        <div class="mt-3 space-y-1.5 text-[11px] text-cotton/65 leading-relaxed">
+          <p><strong class="text-cotton/85">Razão Social / Nome:</strong> [Preencher Razão Social — TAPARIA®]</p>
+          <p><strong class="text-cotton/85">CNPJ / CPF:</strong> [00.000.000/0001-00]</p>
+          <p><strong class="text-cotton/85">Endereço:</strong> [Preencher Endereço Físico Completo]</p>
+          <p><strong class="text-cotton/85">E-mail de Contato:</strong> [contato@taparia.com.br]</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-cotton/45">
+      <p>© 2026 TAPARIA®. Todos os direitos reservados.</p>
+      <p>Direito de arrependimento garantido em até 7 dias corridos (Art. 49 do CDC).</p>
+    </div>
   </footer>
 
   <!-- GAVETA LATERAL DA SACOLA -->
@@ -501,7 +545,7 @@
       <div class="p-5 border-b border-cotton/10 flex items-center justify-between">
         <div>
           <h3 class="font-display font-bold text-base uppercase tracking-[0.18em] text-cotton">Sua Sacola (<span id="drawer-count">0</span>)</h3>
-          <p class="text-[11px] text-cotton/60 mt-0.5">Lista de interesse • Catálogo de pré-lançamento</p>
+          <p class="text-[11px] text-cotton/60 mt-0.5">Lista de interesse • Preço sob consulta</p>
         </div>
         <button id="cart-close-btn" onclick="closeCartDrawer()" class="w-8 h-8 rounded-full border border-cotton/15 text-cotton/80 hover:text-terracotta flex items-center justify-center" aria-label="Fechar sacola">✕</button>
       </div>
@@ -513,14 +557,99 @@
           <span>Total selecionado</span>
           <span id="cart-total-qty" class="font-semibold text-cotton">0 peças</span>
         </div>
+        <div class="flex items-center justify-between text-xs text-cotton/75">
+          <span>Valor estimado</span>
+          <span class="font-display font-bold text-terracotta-bright">Preço sob consulta</span>
+        </div>
+
+        <div class="flex items-center gap-3 text-[11px] text-cotton/70">
+          <button type="button" onclick="openLegalModal('trocas')" class="underline hover:text-terracotta">Regras de Trocas e Devolução</button>
+          <span>•</span>
+          <button type="button" onclick="openLegalModal('faq')" class="underline hover:text-terracotta">FAQ</button>
+        </div>
+
         <p class="text-[11px] leading-relaxed text-cotton/65 bg-void/90 border border-cotton/10 rounded-lg px-3 py-2">
           Aviso: Vitrine de demonstração. Esta etapa salva sua lista de peças no navegador e ainda não processa pagamentos nem envia pedidos.
         </p>
+
+        <!-- Caixa de aceite explícito (desmarcada por padrão) -->
+        <label class="flex items-start gap-2.5 text-[11px] text-cotton/80 cursor-pointer select-none">
+          <input id="cart-terms-checkbox" type="checkbox" class="mt-0.5 rounded border-cotton/30 text-terracotta focus:ring-terracotta" />
+          <span>
+            Li e concordo com os <button type="button" onclick="openLegalModal('cookies')" class="underline text-terracotta-bright">Termos de Uso</button> e a <button type="button" onclick="openLegalModal('privacidade')" class="underline text-terracotta-bright">Política de Privacidade</button>.
+          </span>
+        </label>
+
         <button onclick="handleCheckout()" class="w-full bg-terracotta hover:bg-terracotta-bright text-white py-3.5 rounded-full font-display font-semibold text-xs uppercase tracking-[0.18em] transition-all">
           Salvar Lista de Interesse
         </button>
       </div>
     </aside>
+  </div>
+
+  <!-- MODAL DE POLÍTICAS, TERMOS, TROCAS E FAQ -->
+  <div id="legal-modal-backdrop" role="dialog" aria-modal="true" aria-label="Informações Legais" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeLegalModal()">
+    <div class="w-full max-w-2xl bg-void border border-cotton/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="p-5 border-b border-cotton/10 flex items-center justify-between">
+        <h3 id="legal-modal-title" class="font-display font-bold text-sm sm:text-base uppercase tracking-[0.16em] text-cotton"></h3>
+        <button id="legal-modal-close" onclick="closeLegalModal()" class="w-8 h-8 rounded-full border border-cotton/15 text-cotton/80 hover:text-terracotta flex items-center justify-center" aria-label="Fechar janela">✕</button>
+      </div>
+      <div id="legal-modal-body" class="p-5 sm:p-6 overflow-y-auto text-xs sm:text-sm text-cotton/80 space-y-4 leading-relaxed"></div>
+      <div class="p-4 border-t border-cotton/10 bg-void-deep flex justify-end">
+        <button onclick="closeLegalModal()" class="px-5 py-2 rounded-full bg-terracotta hover:bg-terracotta-bright text-white text-xs font-display font-semibold uppercase tracking-wider">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANNER DE COOKIES & PREFERÊNCIAS (LGPD) -->
+  <div id="cookie-banner" class="hidden fixed bottom-3 left-3 right-3 sm:left-6 sm:right-6 z-40 max-w-4xl mx-auto bg-void-deep/95 backdrop-blur-md border border-cotton/20 rounded-2xl p-4 sm:p-5 shadow-2xl">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="text-xs text-cotton/80 leading-relaxed">
+        <div class="font-display font-bold uppercase tracking-wider text-cotton mb-1">Privacidade &amp; Cookies (LGPD)</div>
+        Usamos armazenamento essencial no navegador para manter sua sacola e favoritos. Cookies opcionais de medição e marketing vêm <strong>desligados por padrão</strong> e só são ativados se você permitir.
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button onclick="openCookiePreferences()" class="px-3.5 py-2 rounded-full border border-cotton/25 hover:border-terracotta text-cotton text-[11px] font-display font-semibold uppercase tracking-wider">
+          Preferências
+        </button>
+        <button onclick="rejectOptionalCookies()" class="px-3.5 py-2 rounded-full bg-cotton/10 hover:bg-cotton/20 text-cotton text-[11px] font-display font-semibold uppercase tracking-wider">
+          Rejeitar Opcionais
+        </button>
+        <button onclick="acceptAllCookies()" class="px-4 py-2 rounded-full bg-terracotta hover:bg-terracotta-bright text-white text-[11px] font-display font-semibold uppercase tracking-wider">
+          Aceitar Todos
+        </button>
+      </div>
+    </div>
+
+    <!-- Painel Expandido de Preferências de Cookies -->
+    <div id="cookie-prefs-panel" class="hidden mt-4 pt-4 border-t border-cotton/15 space-y-3 text-xs text-cotton/85">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-semibold text-cotton">Cookies Essenciais (Obrigatórios)</span>
+          <p class="text-[11px] text-cotton/60">Mantêm sacola, favoritos e sua escolha de privacidade neste aparelho.</p>
+        </div>
+        <span class="text-[11px] font-display uppercase text-terracotta-bright">Sempre ativo</span>
+      </div>
+      <label class="flex items-center justify-between cursor-pointer">
+        <div>
+          <span class="font-semibold text-cotton">Analytics (Desempenho e Audiência)</span>
+          <p class="text-[11px] text-cotton/60">Ajuda a medir quais modelos são mais visitados (carrega apenas se autorizado).</p>
+        </div>
+        <input id="cookie-opt-analytics" type="checkbox" class="w-4 h-4 rounded text-terracotta focus:ring-terracotta" />
+      </label>
+      <label class="flex items-center justify-between cursor-pointer">
+        <div>
+          <span class="font-semibold text-cotton">Marketing / Pixel</span>
+          <p class="text-[11px] text-cotton/60">Medição de campanhas oficiais da TAPARIA® (carrega apenas se autorizado).</p>
+        </div>
+        <input id="cookie-opt-marketing" type="checkbox" class="w-4 h-4 rounded text-terracotta focus:ring-terracotta" />
+      </label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="saveCustomCookiePreferences()" class="px-4 py-2 rounded-full bg-terracotta text-white text-[11px] font-display font-semibold uppercase tracking-wider">
+          Salvar Preferências
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- TOAST DE FEEDBACK -->
@@ -554,9 +683,15 @@
     /* =========================================================================
        2. ESTADO DA LOJA, PERSISTÊNCIA SEGURA (LOCALSTORAGE) & CARREGAMENTO SOB DEMANDA
        ========================================================================= */
+    const TRACKING_IDS = {
+      GA_ID: '',    // Preencher com ID do Google Analytics (ex: 'G-XXXXXXXXXX') quando ativo
+      PIXEL_ID: ''  // Preencher com ID do Pixel (ex: '1234567890') quando ativo
+    };
+
     const STORAGE_KEYS = {
       cart: 'taparia_cart_v1',
-      favorites: 'taparia_favs_v1'
+      favorites: 'taparia_favs_v1',
+      cookieConsent: 'taparia_cookie_consent_v1'
     };
 
     function loadPersistedList(key) {
@@ -1275,10 +1410,10 @@
 
             <!-- Botão Abrir Visualização -->
             <div class="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-void/10 flex items-center justify-between gap-2">
-              <span id="card-footer-info-${p.id}" class="hidden sm:inline text-[11px] text-void/65 font-medium">${view.label} • ${availableColors.length} cores disponíveis</span>
+              <span id="card-footer-info-${p.id}" class="text-[10px] sm:text-[11px] text-void/75 font-semibold">Preço sob consulta</span>
               <button
                 onclick="event.stopPropagation(); openProductTab('${p.id}', getCardState(PRODUCTS.find(x => x.id === '${p.id}')).colorKey, getCardState(PRODUCTS.find(x => x.id === '${p.id}')).viewIndex)"
-                class="w-full sm:w-auto px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-void hover:bg-terracotta text-cotton text-[9px] sm:text-[10px] font-display font-semibold uppercase tracking-[0.14em] transition-colors text-center"
+                class="w-auto px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-void hover:bg-terracotta text-cotton text-[9px] sm:text-[10px] font-display font-semibold uppercase tracking-[0.14em] transition-colors text-center shrink-0"
               >
                 Ver Detalhes
               </button>
@@ -1296,7 +1431,6 @@
       const viewsList = getProductViewsForColor(p, cs.colorKey);
       const view = viewsList[cs.viewIndex] || viewsList[0];
       const rawSrc = getRawPhotoSrc(p, cs.viewIndex, cs.colorKey);
-      const availableColors = getProductAvailableColors(p);
 
       const badge = document.getElementById(`card-badge-${p.id}`);
       const title = document.getElementById(`card-title-${p.id}`);
@@ -1306,6 +1440,7 @@
       if (badge) badge.textContent = sw.label;
       if (title) title.textContent = `${p.baseTitle} — ${sw.label}`;
       if (colorName) colorName.textContent = sw.label;
+      if (footerInfo) footerInfo.textContent = `Preço sob consulta • ${view.label}`;
       if (footerInfo) footerInfo.textContent = `${view.label} • ${availableColors.length} cores disponíveis`;
 
       const swatchesWrap = document.getElementById(`card-swatches-${p.id}`);
@@ -1953,8 +2088,149 @@
         showToast('Adicione pelo menos uma peça antes de salvar sua lista.');
         return;
       }
+      const termsBox = document.getElementById('cart-terms-checkbox');
+      if (termsBox && !termsBox.checked) {
+        showToast('Marque a caixa de aceite dos Termos de Uso e Privacidade para continuar.');
+        termsBox.focus();
+        return;
+      }
       savePersistedState();
       showToast('Lista salva neste aparelho. Checkout e pagamentos serão ativados no lançamento.');
+    }
+
+    /* =========================================================================
+       7. CONSENTIMENTO DE COOKIES (LGPD) & MINUTAS LEGAIS
+       ========================================================================= */
+    function getCookieConsent() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.cookieConsent);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applyCookieConsent(consent) {
+      if (!consent) return;
+      // Analytics e Pixel só são inicializados se houver consentimento explícito e ID configurado
+      if (consent.analytics && TRACKING_IDS.GA_ID && !window.__gaLoaded) {
+        window.__gaLoaded = true;
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(TRACKING_IDS.GA_ID)}`;
+        document.head.appendChild(s);
+      }
+      if (consent.marketing && TRACKING_IDS.PIXEL_ID && !window.__pixelLoaded) {
+        window.__pixelLoaded = true;
+      }
+    }
+
+    function saveCookieConsent(analytics, marketing) {
+      const consent = {
+        essential: true,
+        analytics: Boolean(analytics),
+        marketing: Boolean(marketing),
+        updatedAt: new Date().toISOString()
+      };
+      try {
+        localStorage.setItem(STORAGE_KEYS.cookieConsent, JSON.stringify(consent));
+      } catch (e) {
+        // Ignora indisponibilidade de storage
+      }
+      document.getElementById('cookie-banner')?.classList.add('hidden');
+      document.getElementById('cookie-prefs-panel')?.classList.add('hidden');
+      applyCookieConsent(consent);
+      showToast('Preferências de cookies atualizadas.');
+    }
+
+    function acceptAllCookies() {
+      saveCookieConsent(true, true);
+    }
+
+    function rejectOptionalCookies() {
+      saveCookieConsent(false, false);
+    }
+
+    function openCookiePreferences() {
+      const banner = document.getElementById('cookie-banner');
+      const panel = document.getElementById('cookie-prefs-panel');
+      const current = getCookieConsent() || { analytics: false, marketing: false };
+      const optA = document.getElementById('cookie-opt-analytics');
+      const optM = document.getElementById('cookie-opt-marketing');
+      if (optA) optA.checked = Boolean(current.analytics);
+      if (optM) optM.checked = Boolean(current.marketing);
+      banner?.classList.remove('hidden');
+      panel?.classList.remove('hidden');
+    }
+
+    function saveCustomCookiePreferences() {
+      const analytics = Boolean(document.getElementById('cookie-opt-analytics')?.checked);
+      const marketing = Boolean(document.getElementById('cookie-opt-marketing')?.checked);
+      saveCookieConsent(analytics, marketing);
+    }
+
+    function initCookieBanner() {
+      const existing = getCookieConsent();
+      if (!existing) {
+        document.getElementById('cookie-banner')?.classList.remove('hidden');
+      } else {
+        applyCookieConsent(existing);
+      }
+    }
+
+    const LEGAL_DOCS = {
+      privacidade: {
+        title: 'Política de Privacidade (Minuta LGPD)',
+        html: `
+          <p class="text-[11px] uppercase tracking-wider text-terracotta-bright font-display font-bold">Minuta para preenchimento e revisão jurídica</p>
+          <p><strong>1. Controlador dos Dados:</strong> [Razão Social / Nome], inscrito no CNPJ/CPF sob o nº [00.000.000/0001-00], com sede em [Endereço Completo], e-mail [contato@taparia.com.br].</p>
+          <p><strong>2. Coleta Mínima de Dados:</strong> Nesta etapa de catálogo, nenhum dado pessoal, cadastro ou cartão de crédito é coletado. Quando o checkout for ativado, coletaremos apenas os dados estritamente necessários para entrega, pagamento via provedor certificado e emissão fiscal.</p>
+          <p><strong>3. Direitos do Titular (Art. 18 da LGPD):</strong> Você pode solicitar acesso, correção, portabilidade ou exclusão de seus dados pessoais a qualquer momento pelo e-mail de contato acima.</p>
+        `
+      },
+      cookies: {
+        title: 'Política de Cookies & Termos de Uso (Minuta)',
+        html: `
+          <p class="text-[11px] uppercase tracking-wider text-terracotta-bright font-display font-bold">Minuta para preenchimento e revisão jurídica</p>
+          <p><strong>1. Cookies Essenciais:</strong> Utilizamos o armazenamento local (localStorage) exclusivamente para lembrar os itens da sua sacola, favoritos e sua escolha de privacidade.</p>
+          <p><strong>2. Cookies Opcionais:</strong> Ferramentas de medição (Analytics) e campanhas (Pixel) permanecem desligadas por padrão e podem ser ativadas ou revogadas a qualquer momento em <em>Preferências de Cookies</em> no rodapé.</p>
+          <p><strong>3. Propriedade Intelectual:</strong> A marca TAPARIA®, seu logotipo, estampas e fotografias são protegidos pela legislação de propriedade industrial e direitos autorais.</p>
+        `
+      },
+      trocas: {
+        title: 'Trocas, Reembolso & Direito de Arrependimento',
+        html: `
+          <p><strong>1. Direito de Arrependimento (7 dias — Art. 49 do CDC):</strong> Nas compras online, o cliente pode desistir da compra em até <strong>7 (sete) dias corridos</strong> a contar do recebimento do produto, com reembolso integral dos valores pagos.</p>
+          <p><strong>2. Primeira Troca Grátis:</strong> [Definir prazo — ex: até 30 dias corridos após o recebimento]. A peça deve estar sem indícios de uso, sem lavagem, com etiquetas fixadas e na embalagem original.</p>
+          <p><strong>3. Como Solicitar:</strong> Envie o número do pedido e o motivo para [contato@taparia.com.br] para receber a etiqueta reversa.</p>
+        `
+      },
+      faq: {
+        title: 'Perguntas Frequentes (FAQ)',
+        html: `
+          <p><strong>Como funciona o preço e o envio nesta etapa?</strong><br/>As peças estão em pré-lançamento com <em>preço sob consulta</em>. Os valores finais, prazos e opções de frete serão exibidos antes da confirmação da compra no checkout oficial.</p>
+          <p><strong>Como escolher o tamanho ideal?</strong><br/>Dentro de cada peça, clique em <em>Tabela de medidas</em> para conferir largura e comprimento em centímetros de cada modelagem.</p>
+          <p><strong>O site armazena dados de cartão?</strong><br/>Não. A TAPARIA® nunca solicita nem armazena números de cartão ou CVV.</p>
+        `
+      }
+    };
+
+    function openLegalModal(docKey) {
+      const doc = LEGAL_DOCS[docKey];
+      const backdrop = document.getElementById('legal-modal-backdrop');
+      const titleEl = document.getElementById('legal-modal-title');
+      const bodyEl = document.getElementById('legal-modal-body');
+      if (!doc || !backdrop || !titleEl || !bodyEl) return;
+      titleEl.textContent = doc.title;
+      bodyEl.innerHTML = doc.html;
+      backdrop.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('legal-modal-close')?.focus();
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legal-modal-backdrop')?.classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
     function syncRouteFromHash() {
@@ -1975,6 +2251,11 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const legalModal = document.getElementById('legal-modal-backdrop');
+        if (legalModal && !legalModal.classList.contains('hidden')) {
+          closeLegalModal();
+          return;
+        }
         const drawer = document.getElementById('cart-drawer-backdrop');
         if (drawer && !drawer.classList.contains('hidden')) {
           closeCartDrawer();
@@ -1992,6 +2273,7 @@
       updateCartUI();
       preloadVisibleCardAngles();
       syncRouteFromHash();
+      initCookieBanner();
     };
   </script>
 </body>
