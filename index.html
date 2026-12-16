@@ -720,7 +720,7 @@
     }
 
     /* =========================================================================
-       2. CATÁLOGO OFICIAL TAPARIA® — SEÇÃO FEMININA (81 FOTOS) & MASCULINA (51 FOTOS)
+       3. CATÁLOGO OFICIAL TAPARIA® — SEÇÃO FEMININA (81 FOTOS) & MASCULINA (78 FOTOS)
        ========================================================================= */
     const PRODUCTS = [
       // 1. BABY LOOK FEMININA (27 fotos reais nas 9 cores)
@@ -1151,7 +1151,7 @@
       if (state.isPreloading || state.preloadQueue.length === 0) return;
       state.isPreloading = true;
 
-      const batch = state.preloadQueue.splice(0, 6);
+      const batch = state.preloadQueue.splice(0, 8);
       Promise.all(
         batch.map(
           (url) =>
@@ -1161,7 +1161,11 @@
               img.decoding = 'async';
               img.onload = () => {
                 state.preloadedUrls.add(url);
-                resolve();
+                if (typeof img.decode === 'function') {
+                  img.decode().catch(() => {}).finally(resolve);
+                } else {
+                  resolve();
+                }
               };
               img.onerror = () => resolve();
               img.src = url;
@@ -1170,76 +1174,9 @@
       ).finally(() => {
         state.isPreloading = false;
         if (state.preloadQueue.length > 0) {
-          setTimeout(pumpPreloadQueue, 20);
+          setTimeout(pumpPreloadQueue, 10);
         }
       });
-    }
-
-    function preloadAllFrontsAndActiveAngles() {
-      // 1º: 3 ângulos das cores iniciais visíveis
-      PRODUCTS.forEach((product) => {
-        const cs = getCardState(product);
-        const viewsList = getProductViewsForColor(product, cs.colorKey);
-        viewsList.forEach((_, idx) => {
-          const raw = getRawPhotoSrc(product, idx, cs.colorKey);
-          enqueuePreload(getFastPhotoSrc(raw, 560), true);
-        });
-      });
-
-      // 2º: Todas as FRENTES de todas as cores (~45KB cada -> baixa todas rapidamente no mobile)
-      PRODUCTS.forEach((product) => {
-        getProductAvailableColors(product).forEach((color) => {
-          const raw = getRawPhotoSrc(product, 0, color.key);
-          enqueuePreload(getFastPhotoSrc(raw, 560), false);
-        });
-      });
-
-      // 3º: Todas as COSTAS e MACROS de todas as cores
-      PRODUCTS.forEach((product) => {
-        getProductAvailableColors(product).forEach((color) => {
-          const viewsList = getProductViewsForColor(product, color.key);
-          viewsList.slice(1).forEach((_, offsetIdx) => {
-            enqueuePreload(getFastPhotoSrc(getRawPhotoSrc(product, offsetIdx + 1, color.key), 560), false);
-          });
-        });
-      });
-    }
-
-    function prioritizeProductColor(productId, colorKey, width = 560) {
-      const product = PRODUCTS.find((item) => item.id === productId);
-      if (!product) return;
-      const viewsList = getProductViewsForColor(product, colorKey);
-      for (let idx = viewsList.length - 1; idx >= 0; idx--) {
-        const raw = getRawPhotoSrc(product, idx, colorKey);
-        enqueuePreload(getFastPhotoSrc(raw, width), true);
-      }
-    }
-
-    function preloadProductAllColors(productId) {
-      const product = PRODUCTS.find((item) => item.id === productId);
-      if (!product) return;
-      getProductAvailableColors(product).forEach((color) => {
-        const viewsList = getProductViewsForColor(product, color.key);
-        viewsList.forEach((_, idx) => {
-          const raw = getRawPhotoSrc(product, idx, color.key);
-          enqueuePreload(getFastPhotoSrc(raw, 1300), true);
-        });
-      });
-    }
-
-    function applySmartSrc(imgEl, rawUrl, width, altText) {
-      if (!imgEl || !rawUrl) return;
-      if (altText) imgEl.alt = altText;
-      const fastUrl = getFastPhotoSrc(rawUrl, width);
-      imgEl.onerror = function () {
-        state.failedCdnUrls.add(rawUrl);
-        if (imgEl.src !== rawUrl) {
-          imgEl.src = rawUrl;
-        }
-      };
-      if (imgEl.src !== fastUrl) {
-        imgEl.src = fastUrl;
-      }
     }
 
     function getCardState(product) {
@@ -1346,7 +1283,8 @@
                     const active = cs.colorKey === c.key;
                     return `
                       <button
-                        onmouseenter="prioritizeProductColor('${p.id}', '${c.key}', 560)"
+                        ontouchstart="prioritizeProductColor('${p.id}', '${c.key}', ${cardW})"
+                        onmouseenter="prioritizeProductColor('${p.id}', '${c.key}', ${cardW})"
                         onclick="setCardColor('${p.id}', '${c.key}')"
                         data-color-key="${c.key}"
                         title="${c.label}"
