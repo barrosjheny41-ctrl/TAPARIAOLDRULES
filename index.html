@@ -119,6 +119,14 @@
       cursor: zoom-out;
     }
 
+    @keyframes photoFadeIn {
+      from { opacity: 0.72; }
+      to { opacity: 1; }
+    }
+    .photo-ready {
+      animation: photoFadeIn 0.18s ease-out;
+    }
+
     ::-webkit-scrollbar {
       width: 7px;
       height: 7px;
@@ -316,105 +324,127 @@
   </main>
 
   <!-- 6. ABA DEDICADA DE VISUALIZAÇÃO AMPLA DA PEÇA -->
-  <section id="product-detail-tab" class="hidden cotton-surface min-h-[82vh] py-8 sm:py-12 border-b border-void/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+  <section id="product-detail-tab" class="hidden cotton-surface min-h-[82vh] pt-4 pb-24 lg:py-12 border-b border-void/10">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-8">
       <!-- Barra Superior de Navegação -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-void/15">
+      <div class="flex items-center justify-between gap-2 pb-4 mb-5 sm:pb-6 sm:mb-8 border-b border-void/15">
         <button
           onclick="closeProductTab()"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-void text-cotton hover:bg-terracotta text-xs font-display font-semibold uppercase tracking-[0.14em] transition-colors"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-void text-cotton hover:bg-terracotta text-[11px] sm:text-xs font-display font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] transition-colors shrink-0"
         >
-          ← Voltar para a Vitrine
+          ← Vitrine
         </button>
 
-        <div class="flex items-center gap-2 text-xs font-display uppercase tracking-widest text-void/65">
+        <div class="hidden md:flex items-center gap-2 text-xs font-display uppercase tracking-widest text-void/65 truncate">
           <span id="pt-breadcrumb-section"></span>
           <span>/</span>
           <span id="pt-breadcrumb-name" class="text-void font-bold"></span>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button onclick="navigateProductTab(-1)" class="px-3.5 py-2 rounded-full border border-void/20 hover:border-terracotta text-void text-xs font-display font-semibold uppercase tracking-wider transition-colors">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button onclick="navigateProductTab(-1)" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full border border-void/20 hover:border-terracotta text-void text-[11px] sm:text-xs font-display font-semibold uppercase tracking-wider transition-colors">
             ← Anterior
           </button>
-          <button onclick="navigateProductTab(1)" class="px-3.5 py-2 rounded-full border border-void/20 hover:border-terracotta text-void text-xs font-display font-semibold uppercase tracking-wider transition-colors">
+          <button onclick="navigateProductTab(1)" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full border border-void/20 hover:border-terracotta text-void text-[11px] sm:text-xs font-display font-semibold uppercase tracking-wider transition-colors">
             Próxima →
           </button>
         </div>
       </div>
 
       <!-- Grade Principal da Aba -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-start">
         <!-- Coluna Fotográfica Ampla em Tela Cheia no Campo -->
-        <div class="lg:col-span-7 space-y-4">
+        <div class="lg:col-span-7 space-y-3 sm:space-y-4">
           <div class="relative bg-[#EAE3D7] rounded-2xl border border-void/10 overflow-hidden shadow-lg aspect-[4/5] w-full">
-            <span id="pt-color-pill" class="absolute top-4 left-4 z-20 px-3.5 py-1.5 rounded-full bg-void/85 text-cotton text-[11px] font-display font-bold uppercase tracking-[0.16em]"></span>
+            <span id="pt-color-pill" class="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-void/85 text-cotton text-[10px] sm:text-[11px] font-display font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em]"></span>
 
-            <div class="absolute top-4 right-4 z-20 flex items-center gap-2">
+            <div class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-2">
               <button
                 id="pt-zoom-btn"
                 onclick="toggleStageZoom()"
-                class="px-3.5 py-1.5 rounded-full bg-void/85 hover:bg-terracotta text-cotton text-[11px] font-display font-semibold uppercase tracking-wider transition-colors"
+                class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-void/85 hover:bg-terracotta text-cotton text-[10px] sm:text-[11px] font-display font-semibold uppercase tracking-wider transition-colors"
               >
                 Zoom +
               </button>
             </div>
 
-            <div id="pt-stage" onclick="toggleStageZoom()" class="w-full h-full transition-transform duration-300 cursor-zoom-in">
-              <img id="pt-main-photo" src="" alt="" class="w-full h-full object-cover object-top" style="image-rendering: high-quality;" />
+            <div
+              id="pt-stage"
+              ontouchstart="handleStageTouchStart(event)"
+              ontouchend="handleStageTouchEnd(event)"
+              onclick="toggleStageZoom()"
+              class="w-full h-full transition-transform duration-300 cursor-zoom-in touch-pan-y"
+            >
+              <img id="pt-main-photo" src="" alt="" decoding="async" fetchpriority="high" class="w-full h-full object-cover object-top" style="image-rendering: high-quality;" />
+            </div>
+
+            <!-- Dica rápida de deslize no mobile -->
+            <div class="sm:hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full bg-void/75 backdrop-blur-md text-cotton/90 text-[10px] font-display uppercase tracking-widest pointer-events-none">
+              Deslize ou toque nos ângulos ↓
             </div>
           </div>
 
           <!-- Miniaturas dos 3 Ângulos (Frente, Costas, Macro) -->
-          <div id="pt-thumbs" class="grid grid-cols-3 gap-3 max-w-md mx-auto"></div>
+          <div id="pt-thumbs" class="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-md mx-auto"></div>
         </div>
 
         <!-- Coluna de Especificações, Cardápio de Cores e Tamanhos -->
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-void/10 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-void/10 p-4 sm:p-8 shadow-sm space-y-5 sm:space-y-6">
           <div>
-            <div class="flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-[0.2em] text-terracotta">
+            <div class="flex items-center gap-2 text-[10px] sm:text-[11px] font-display font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-terracotta">
               <span id="pt-section-tag"></span>
               <span>•</span>
               <span id="pt-cut-tag"></span>
             </div>
-            <h1 id="pt-title" class="font-display font-bold text-2xl sm:text-3xl text-void mt-1.5 leading-tight"></h1>
-            <p id="pt-desc" class="text-sm text-void/75 mt-3 leading-relaxed"></p>
+            <h1 id="pt-title" class="font-display font-bold text-xl sm:text-3xl text-void mt-1 sm:mt-1.5 leading-tight"></h1>
+            <p id="pt-desc" class="text-xs sm:text-sm text-void/75 mt-2 sm:mt-3 leading-relaxed"></p>
           </div>
 
           <!-- Cardápio Completo de Cores -->
-          <div class="pt-5 border-t border-void/10 space-y-4">
+          <div class="pt-4 sm:pt-5 border-t border-void/10 space-y-3 sm:space-y-4">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-display font-bold uppercase tracking-[0.16em] text-void">Cores Oficiais</span>
-              <span id="pt-selected-color-label" class="text-xs font-display font-bold text-terracotta uppercase tracking-wider"></span>
+              <span class="text-[11px] sm:text-xs font-display font-bold uppercase tracking-[0.16em] text-void">Cores Oficiais</span>
+              <span id="pt-selected-color-label" class="text-[11px] sm:text-xs font-display font-bold text-terracotta uppercase tracking-wider"></span>
             </div>
 
-            <div id="pt-all-colors" class="grid grid-cols-3 gap-2"></div>
+            <div id="pt-all-colors" class="grid grid-cols-3 gap-1.5 sm:gap-2"></div>
           </div>
 
           <!-- Seletor de Tamanho -->
-          <div class="pt-5 border-t border-void/10">
-            <div class="flex items-center justify-between mb-2.5">
-              <span class="text-xs font-display font-bold uppercase tracking-[0.16em] text-void">Selecione o Tamanho</span>
-              <button onclick="toggleTabSizeGuide()" class="text-xs font-semibold text-terracotta hover:underline">Tabela de medidas</button>
+          <div class="pt-4 sm:pt-5 border-t border-void/10">
+            <div class="flex items-center justify-between mb-2 sm:mb-2.5">
+              <span class="text-[11px] sm:text-xs font-display font-bold uppercase tracking-[0.16em] text-void">Selecione o Tamanho</span>
+              <button onclick="toggleTabSizeGuide()" class="text-[11px] sm:text-xs font-semibold text-terracotta hover:underline">Tabela de medidas</button>
             </div>
-            <div id="pt-sizes" class="grid grid-cols-5 gap-2"></div>
+            <div id="pt-sizes" class="grid grid-cols-5 gap-1.5 sm:gap-2"></div>
 
             <div id="pt-size-guide" class="hidden mt-3 p-3.5 rounded-xl bg-[#F4EFE6] border border-void/10 text-xs text-void/85">
               <div id="pt-size-guide-content"></div>
             </div>
           </div>
 
-          <!-- Botões de Ação -->
-          <div class="pt-4 flex items-center gap-3">
-            <button onclick="addFromProductTab()" class="flex-1 bg-terracotta hover:bg-terracotta-bright text-white py-4 rounded-full font-display font-bold text-xs uppercase tracking-[0.18em] transition-all shadow-lg shadow-terracotta/25">
+          <!-- Botões de Ação Desktop -->
+          <div class="pt-2 sm:pt-4 flex items-center gap-3">
+            <button onclick="addFromProductTab()" class="flex-1 bg-terracotta hover:bg-terracotta-bright text-white py-3.5 sm:py-4 rounded-full font-display font-bold text-xs uppercase tracking-[0.18em] transition-all shadow-lg shadow-terracotta/25">
               Adicionar à Sacola
             </button>
-            <button id="pt-fav-btn" onclick="toggleFavoriteFromTab()" class="w-13 h-13 px-4 py-3.5 rounded-full border border-void/20 hover:border-terracotta text-void text-lg flex items-center justify-center transition-colors" aria-label="Favoritar">
+            <button id="pt-fav-btn" onclick="toggleFavoriteFromTab()" class="w-12 h-12 sm:w-13 sm:h-13 px-4 py-3.5 rounded-full border border-void/20 hover:border-terracotta text-void text-lg flex items-center justify-center transition-colors" aria-label="Favoritar">
               ♡
             </button>
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Barra Fixa Inferior no Mobile para Ação Rápida -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-void/95 backdrop-blur-md border-t border-cotton/15 px-4 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div id="pt-sticky-title" class="font-display font-bold text-xs text-cotton truncate"></div>
+        <div id="pt-sticky-meta" class="text-[10px] text-terracotta-bright font-display uppercase tracking-wider"></div>
+      </div>
+      <button onclick="addFromProductTab()" class="shrink-0 bg-terracotta active:scale-95 text-white px-5 py-2.5 rounded-full font-display font-bold text-[11px] uppercase tracking-[0.16em] shadow-lg shadow-terracotta/30">
+        + Sacola
+      </button>
     </div>
   </section>
 
@@ -455,7 +485,7 @@
     <p class="mt-4 text-[11px] text-cotton/45">© 2026 TAPARIA®. Todos os direitos reservados.</p>
   </footer>
 
-  <!-- GAVETA LATERAL DA SACOLA (SEM PREÇOS) -->
+  <!-- GAVETA LATERAL DA SACOLA -->
   <div id="cart-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end" onclick="if(event.target === this) closeCartDrawer()">
     <aside class="w-full max-w-md bg-void border-l border-cotton/15 h-full flex flex-col shadow-2xl">
       <div class="p-5 border-b border-cotton/10 flex items-center justify-between">
@@ -506,6 +536,178 @@
 
     function getColorByKey(key) {
       return ALL_COLORS.find((c) => c.key === key) || ALL_COLORS[0];
+    }
+
+    /* =========================================================================
+       2. ESTADO DA LOJA & PRÉ-CARREGAMENTO ULTRARRÁPIDO EM SEGUNDO PLANO
+       ========================================================================= */
+    const state = {
+      search: '',
+      onlyFavorites: false,
+      favorites: [],
+      cart: [],
+      cardState: {},
+      preloadedUrls: new Set(),
+      failedCdnUrls: new Set(),
+      preloadQueue: [],
+      isPreloading: false,
+      tabProductId: null,
+      tabColorKey: 'branco',
+      tabViewIndex: 0,
+      tabSize: 'M',
+      tabZoomed: false,
+      touchStartX: 0,
+      touchStartY: 0
+    };
+
+    // Converte fotos gigantes (3-6MB) em WebP leve (35-70KB) para carregamento instantâneo no mobile e desktop
+    function getFastPhotoSrc(rawUrl, width = 460) {
+      if (!rawUrl) return '';
+      if (state.failedCdnUrls.has(rawUrl)) return rawUrl;
+      const clean = rawUrl.replace(/^https?:\/\//i, '');
+      return `https://wsrv.nl/?url=${encodeURIComponent(clean)}&w=${width}&q=80&output=webp`;
+    }
+
+    function getOptimalCardWidth() {
+      return window.innerWidth < 640 ? 440 : 560;
+    }
+
+    function getOptimalDetailWidth() {
+      return window.innerWidth < 640 ? 920 : 1300;
+    }
+
+    function enqueuePreload(url, highPriority = false) {
+      if (!url || state.preloadedUrls.has(url)) return;
+      if (highPriority) {
+        state.preloadQueue = state.preloadQueue.filter((u) => u !== url);
+        state.preloadQueue.unshift(url);
+      } else if (!state.preloadQueue.includes(url)) {
+        state.preloadQueue.push(url);
+      }
+      pumpPreloadQueue();
+    }
+
+    function pumpPreloadQueue() {
+      if (state.isPreloading || state.preloadQueue.length === 0) return;
+      state.isPreloading = true;
+
+      const batch = state.preloadQueue.splice(0, 8);
+      Promise.all(
+        batch.map(
+          (url) =>
+            new Promise((resolve) => {
+              if (state.preloadedUrls.has(url)) return resolve();
+              const img = new Image();
+              img.decoding = 'async';
+              img.onload = () => {
+                state.preloadedUrls.add(url);
+                if (typeof img.decode === 'function') {
+                  img.decode().catch(() => {}).finally(resolve);
+                } else {
+                  resolve();
+                }
+              };
+              img.onerror = () => resolve();
+              img.src = url;
+            })
+        )
+      ).finally(() => {
+        state.isPreloading = false;
+        if (state.preloadQueue.length > 0) {
+          setTimeout(pumpPreloadQueue, 10);
+        }
+      });
+    }
+
+    function preloadAllFrontsAndActiveAngles() {
+      const cardW = getOptimalCardWidth();
+      // 1º: 3 ângulos das cores iniciais visíveis
+      PRODUCTS.forEach((product) => {
+        const cs = getCardState(product);
+        const viewsList = getProductViewsForColor(product, cs.colorKey);
+        viewsList.forEach((_, idx) => {
+          const raw = getRawPhotoSrc(product, idx, cs.colorKey);
+          enqueuePreload(getFastPhotoSrc(raw, cardW), true);
+        });
+      });
+
+      // 2º: Todas as FRENTES de todas as cores (~38KB no mobile -> baixa todas instantaneamente)
+      PRODUCTS.forEach((product) => {
+        getProductAvailableColors(product).forEach((color) => {
+          const raw = getRawPhotoSrc(product, 0, color.key);
+          enqueuePreload(getFastPhotoSrc(raw, cardW), false);
+        });
+      });
+
+      // 3º: Todas as COSTAS e MACROS de todas as cores
+      PRODUCTS.forEach((product) => {
+        getProductAvailableColors(product).forEach((color) => {
+          const viewsList = getProductViewsForColor(product, color.key);
+          viewsList.slice(1).forEach((_, offsetIdx) => {
+            enqueuePreload(getFastPhotoSrc(getRawPhotoSrc(product, offsetIdx + 1, color.key), cardW), false);
+          });
+        });
+      });
+    }
+
+    function prioritizeProductColor(productId, colorKey, width = getOptimalCardWidth()) {
+      const product = PRODUCTS.find((item) => item.id === productId);
+      if (!product) return;
+      const viewsList = getProductViewsForColor(product, colorKey);
+      for (let idx = viewsList.length - 1; idx >= 0; idx--) {
+        const raw = getRawPhotoSrc(product, idx, colorKey);
+        enqueuePreload(getFastPhotoSrc(raw, width), true);
+      }
+    }
+
+    function preloadProductAllColors(productId) {
+      const product = PRODUCTS.find((item) => item.id === productId);
+      if (!product) return;
+      const detailW = getOptimalDetailWidth();
+      getProductAvailableColors(product).forEach((color) => {
+        const viewsList = getProductViewsForColor(product, color.key);
+        viewsList.forEach((_, idx) => {
+          const raw = getRawPhotoSrc(product, idx, color.key);
+          enqueuePreload(getFastPhotoSrc(raw, detailW), true);
+        });
+      });
+    }
+
+    // Troca suave mantendo a foto anterior na tela até o novo frame estar decodificado
+    function applySmartSrc(imgEl, rawUrl, width, altText) {
+      if (!imgEl || !rawUrl) return;
+      if (altText) imgEl.alt = altText;
+      const fastUrl = getFastPhotoSrc(rawUrl, width);
+      if (imgEl.src === fastUrl) return;
+
+      imgEl.dataset.targetSrc = fastUrl;
+
+      if (state.preloadedUrls.has(fastUrl)) {
+        imgEl.src = fastUrl;
+        imgEl.classList.remove('photo-ready');
+        void imgEl.offsetWidth;
+        imgEl.classList.add('photo-ready');
+        return;
+      }
+
+      const buffer = new Image();
+      buffer.decoding = 'async';
+      buffer.onload = () => {
+        state.preloadedUrls.add(fastUrl);
+        if (imgEl.dataset.targetSrc === fastUrl) {
+          imgEl.src = fastUrl;
+          imgEl.classList.remove('photo-ready');
+          void imgEl.offsetWidth;
+          imgEl.classList.add('photo-ready');
+        }
+      };
+      buffer.onerror = () => {
+        state.failedCdnUrls.add(rawUrl);
+        if (imgEl.dataset.targetSrc === fastUrl) {
+          imgEl.src = rawUrl;
+        }
+      };
+      buffer.src = fastUrl;
     }
 
     function getProductAvailableColors(product) {
@@ -871,13 +1073,14 @@
             { label: 'Macro',  url: 'https://i.postimg.cc/TP4vxBDs/MOLETOM-MASC-BEGE-MACRO-TECIDO.jpg' }
           ],
           'indigo': [
-            { label: 'Frente', url: 'https://i.postimg.cc/vmNwyCV2/MOLETOM-MASC-INDIGO-FRENTE.jpg' },
-            { label: 'Costas', url: 'https://i.postimg.cc/jjFYTB7F/MOLETOM-MASC-INDIGO-COSTAS.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/N0zvtZHJ/MOLETOM-MASC-INDIGO-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/tCj5J0Yw/MOLETOM-MASC-INDIGO-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/ZKScnkCg/MOLETOM-MASC-INDIGO-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/hP107Cds/MOLETOM-MASC-INDIGO-MACRO-TECIDO.jpg' }
           ],
           'terracota': [
-            { label: 'Frente', url: 'https://i.postimg.cc/QMyZDvTb/MOLETOM-MASC-TERRACOTA-FRENTE.jpg' },
-            { label: 'Macro',  url: 'https://i.postimg.cc/PqRnH0wW/MOLETOM-MASC-TERRACOTA-MACRO-TECIDO.jpg' }
+            { label: 'Frente', url: 'https://i.postimg.cc/02sfjgbh/MOLETOM-MASC-TERRACOTA-FRENTE.jpg' },
+            { label: 'Costas', url: 'https://i.postimg.cc/qMTLqfz1/MOLETOM-MASC-TERRACOTA-COSTAS.jpg' },
+            { label: 'Macro',  url: 'https://i.postimg.cc/4NPz3YCR/MOLETOM-MASC-TERRACOTA-MACRO-TECIDO.jpg' }
           ],
           'verde-militar': [
             { label: 'Frente', url: 'https://i.postimg.cc/9fnH2s7L/MOLETOM-MASC-VERDE-MILITAR-FRENTE.jpg' },
@@ -932,34 +1135,6 @@
       const view = viewsList[safeIndex] || viewsList[0];
       return view.url;
     }
-
-    // Converte fotos gigantes (3-6MB) em WebP leve (45-85KB) para carregamento instantâneo no mobile e desktop
-    function getFastPhotoSrc(rawUrl, width = 560) {
-      if (!rawUrl) return '';
-      if (state.failedCdnUrls.has(rawUrl)) return rawUrl;
-      const clean = rawUrl.replace(/^https?:\/\//i, '');
-      return `https://wsrv.nl/?url=${encodeURIComponent(clean)}&w=${width}&q=82&output=webp`;
-    }
-
-    /* =========================================================================
-       4. ESTADO DA LOJA & PRÉ-CARREGAMENTO ULTRARRÁPIDO EM SEGUNDO PLANO
-       ========================================================================= */
-    const state = {
-      search: '',
-      onlyFavorites: false,
-      favorites: [],
-      cart: [],
-      cardState: {},
-      preloadedUrls: new Set(),
-      failedCdnUrls: new Set(),
-      preloadQueue: [],
-      isPreloading: false,
-      tabProductId: null,
-      tabColorKey: 'branco',
-      tabViewIndex: 0,
-      tabSize: 'M',
-      tabZoomed: false
-    };
 
     function enqueuePreload(url, highPriority = false) {
       if (!url || state.preloadedUrls.has(url)) return;
@@ -1096,14 +1271,16 @@
       const viewsList = getProductViewsForColor(p, cs.colorKey);
       const view = viewsList[cs.viewIndex] || viewsList[0];
       const rawSrc = getRawPhotoSrc(p, cs.viewIndex, cs.colorKey);
-      const fastSrc = getFastPhotoSrc(rawSrc, 560);
+      const cardW = getOptimalCardWidth();
+      const fastSrc = getFastPhotoSrc(rawSrc, cardW);
       const isFav = state.favorites.includes(p.id);
       const availableColors = getProductAvailableColors(p);
 
       return `
         <article
           id="card-${p.id}"
-          onmouseenter="prioritizeProductColor('${p.id}', getCardState(PRODUCTS.find(x => x.id === '${p.id}')).colorKey, 560)"
+          ontouchstart="prioritizeProductColor('${p.id}', getCardState(PRODUCTS.find(x => x.id === '${p.id}')).colorKey, ${cardW})"
+          onmouseenter="prioritizeProductColor('${p.id}', getCardState(PRODUCTS.find(x => x.id === '${p.id}')).colorKey, ${cardW})"
           onclick="openProductTab('${p.id}', getCardState(PRODUCTS.find(x => x.id === '${p.id}')).colorKey, getCardState(PRODUCTS.find(x => x.id === '${p.id}')).viewIndex)"
           class="product-card group cursor-pointer flex flex-col bg-white rounded-xl sm:rounded-2xl border border-void/10 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
         >
@@ -1113,7 +1290,7 @@
               src="${fastSrc}"
               fetchpriority="high"
               decoding="async"
-              onerror="state.failedCdnUrls.add('${rawSrc}'); this.onerror=null; this.src='${rawSrc}';"
+              onerror="if(window.state)state.failedCdnUrls.add('${rawSrc}'); this.onerror=null; this.src='${rawSrc}';"
               alt="${p.baseTitle} — ${sw.label}"
               class="w-full h-full object-cover object-top product-photo"
             />
@@ -1236,7 +1413,7 @@
 
       const imgEl = document.getElementById(`card-img-${p.id}`);
       if (imgEl) {
-        applySmartSrc(imgEl, rawSrc, 560, `${p.baseTitle} — ${sw.label}`);
+        applySmartSrc(imgEl, rawSrc, getOptimalCardWidth(), `${p.baseTitle} — ${sw.label}`);
       }
     }
 
@@ -1249,7 +1426,7 @@
       if (cs.viewIndex >= viewsList.length) {
         cs.viewIndex = 0;
       }
-      prioritizeProductColor(productId, colorKey, 560);
+      prioritizeProductColor(productId, colorKey, getOptimalCardWidth());
       updateCardDOMOnly(productId);
     }
 
@@ -1258,16 +1435,7 @@
       if (!p) return;
       const cs = getCardState(p);
       cs.viewIndex = viewIndex;
-      prioritizeProductColor(productId, cs.colorKey, 560);
-      updateCardDOMOnly(productId);
-    }
-
-    function setCardAngle(productId, viewIndex) {
-      const p = PRODUCTS.find((item) => item.id === productId);
-      if (!p) return;
-      const cs = getCardState(p);
-      cs.viewIndex = viewIndex;
-      prioritizeProductColor(productId, cs.colorKey, 760);
+      prioritizeProductColor(productId, cs.colorKey, getOptimalCardWidth());
       updateCardDOMOnly(productId);
     }
 
@@ -1369,7 +1537,7 @@
           }
           getCardState(p).colorKey = colorKey;
         }
-        prioritizeProductColor(state.tabProductId, colorKey, 1300);
+        prioritizeProductColor(state.tabProductId, colorKey, getOptimalDetailWidth());
       }
       renderProductTab();
     }
@@ -1379,7 +1547,7 @@
       if (state.tabProductId) {
         const p = PRODUCTS.find((item) => item.id === state.tabProductId);
         if (p) getCardState(p).viewIndex = viewIndex;
-        prioritizeProductColor(state.tabProductId, state.tabColorKey, 1300);
+        prioritizeProductColor(state.tabProductId, state.tabColorKey, getOptimalDetailWidth());
       }
       renderProductTab();
     }
@@ -1397,19 +1565,34 @@
       state.tabZoomed = !state.tabZoomed;
       const stage = document.getElementById('pt-stage');
       const btn = document.getElementById('pt-zoom-btn');
-      const mainImg = document.getElementById('pt-main-photo');
-      const product = PRODUCTS.find((p) => p.id === state.tabProductId);
       if (!stage || !btn) return;
       if (state.tabZoomed) {
         stage.classList.add('stage-zoomed');
         btn.textContent = 'Zoom −';
-        // Carrega arquivo original em resolução máxima quando o zoom é ativado
-        if (mainImg && product) {
-          mainImg.src = getRawPhotoSrc(product, state.tabViewIndex, state.tabColorKey);
-        }
       } else {
         stage.classList.remove('stage-zoomed');
         btn.textContent = 'Zoom +';
+      }
+      renderProductTab();
+    }
+
+    function handleStageTouchStart(e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      state.touchStartX = e.touches[0].clientX;
+      state.touchStartY = e.touches[0].clientY;
+    }
+
+    function handleStageTouchEnd(e) {
+      if (state.tabZoomed || !e.changedTouches || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - state.touchStartX;
+      const dy = e.changedTouches[0].clientY - state.touchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        const product = PRODUCTS.find((p) => p.id === state.tabProductId);
+        if (!product) return;
+        const viewsList = getProductViewsForColor(product, state.tabColorKey);
+        const dir = dx < 0 ? 1 : -1;
+        const nextIdx = (state.tabViewIndex + dir + viewsList.length) % viewsList.length;
+        selectTabAngle(nextIdx);
       }
     }
 
@@ -1459,16 +1642,22 @@
       document.getElementById('pt-color-pill').textContent = `${sw.label} • ${currentView.label}`;
       document.getElementById('pt-selected-color-label').textContent = sw.label;
 
+      const stickyTitle = document.getElementById('pt-sticky-title');
+      const stickyMeta = document.getElementById('pt-sticky-meta');
+      if (stickyTitle) stickyTitle.textContent = `${product.baseTitle} — ${sw.label}`;
+      if (stickyMeta) stickyMeta.textContent = `${currentView.label} • Tam. ${state.tabSize}`;
+
       document.getElementById('pt-all-colors').innerHTML = availableColors.map((c) => {
         const active = requestedColor === c.key;
         return `
           <button
-            onmouseenter="prioritizeProductColor('${product.id}', '${c.key}', 1300)"
+            ontouchstart="prioritizeProductColor('${product.id}', '${c.key}', getOptimalDetailWidth())"
+            onmouseenter="prioritizeProductColor('${product.id}', '${c.key}', getOptimalDetailWidth())"
             onclick="selectTabColor('${c.key}')"
-            class="flex items-center gap-2 px-3 py-2 rounded-xl border text-left transition-all ${active ? 'border-terracotta bg-terracotta/10 text-void font-bold shadow-sm' : 'border-void/15 bg-white hover:border-void/40 text-void/80'}"
+            class="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2 sm:px-3 rounded-xl border text-left transition-all ${active ? 'border-terracotta bg-terracotta/10 text-void font-bold shadow-sm' : 'border-void/15 bg-white hover:border-void/40 text-void/80'}"
           >
-            <span class="w-4 h-4 rounded-full border border-void/30 shrink-0" style="background-color: ${c.hex};"></span>
-            <span class="text-xs font-display truncate">${c.label}</span>
+            <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border border-void/30 shrink-0" style="background-color: ${c.hex};"></span>
+            <span class="text-[11px] sm:text-xs font-display truncate">${c.label}</span>
           </button>
         `;
       }).join('');
@@ -1500,7 +1689,7 @@
             >
               <img
                 src="${fastThumb}"
-                onerror="state.failedCdnUrls.add('${rawThumb}'); this.onerror=null; this.src='${rawThumb}';"
+                onerror="if(window.state)state.failedCdnUrls.add('${rawThumb}'); this.onerror=null; this.src='${rawThumb}';"
                 alt="${product.baseTitle} — ${sw.label} (${v.label})"
                 class="w-full h-full object-cover object-top"
               />
@@ -1519,7 +1708,7 @@
           mainImg.alt = `${product.baseTitle} — ${sw.label} (${currentView.label})`;
           mainImg.src = rawMainSrc;
         } else {
-          applySmartSrc(mainImg, rawMainSrc, 1300, `${product.baseTitle} — ${sw.label} (${currentView.label})`);
+          applySmartSrc(mainImg, rawMainSrc, getOptimalDetailWidth(), `${product.baseTitle} — ${sw.label} (${currentView.label})`);
         }
       }
     }
